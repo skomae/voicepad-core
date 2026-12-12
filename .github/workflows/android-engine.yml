@@ -1,0 +1,59 @@
+name: Android engine
+
+# Builds the AAR on every change. Running it by hand with a version also publishes it
+# as release engine-v<version>, with its SHA-256 for apps to pin.
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android-engine.yml"]
+  pull_request:
+    paths: ["android/**", ".github/workflows/android-engine.yml"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 0.1.0 (empty: only build)"
+        required: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: android
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :engine:testReleaseUnitTest :engine:assembleRelease
+      - name: Check the AAR
+        run: |
+          name="voicepad-engine-${VERSION:-ci}.aar"
+          mkdir out && cp engine/build/outputs/aar/engine-release.aar "out/$name"
+          (cd out && sha256sum "$name" | tee "$name.sha256")
+          unzip -q "out/$name" -d unpacked
+          for f in assets/hexagon/libggml-htp-v81.so assets/licenses/voicepad-engine.txt \
+            jni/arm64-v8a/lib{ggml-hexagon,voicepad_engine,mtmd,llama}.so jni/x86_64/libvoicepad_engine.so; do
+            test -s "unpacked/$f" || { echo "::error::$f is missing"; exit 1; }
+          done
+          if grep -raoE '/Users/[^/]+' unpacked | head -3 | grep .; then
+            echo "::error::Someone's folder names are in the AAR."; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voicepad-engine
+          path: android/out/
+      - name: Publish
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Not a version: $VERSION"; exit 1; }
+          gh release create "engine-v$VERSION" out/* --target "$GITHUB_SHA" \
+            --title "Android engine $VERSION" --notes "See android/engine/README.md for how to use it."

@@ -1,0 +1,7 @@
+/target
+/generated
+__pycache__/
+.gradle/
+build/
+bin
+obj

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../generated/csharp/*.cs" />
+    <None Include="../../target/release/libvoicepad_core.dylib" CopyToOutputDirectory="PreserveNewest" Link="libvoicepad_core.dylib" />
+  </ItemGroup>
+</Project>
