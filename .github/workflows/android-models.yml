@@ -1,0 +1,51 @@
+name: Android models
+
+# Builds the AAR on every change. Running it by hand with a version also publishes it
+# as release models-v<version>, with its SHA-256 for apps to pin.
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", "!android/engine/**", ".github/workflows/android-models.yml"]
+  pull_request:
+    paths: ["android/**", "!android/engine/**", ".github/workflows/android-models.yml"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 0.1.0 (empty: only build)"
+        required: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: android
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :models:testReleaseUnitTest :models:assembleRelease
+      - name: Collect the AAR
+        run: |
+          name="voicepad-models-${VERSION:-ci}.aar"
+          mkdir out && cp models/build/outputs/aar/models-release.aar "out/$name"
+          (cd out && sha256sum "$name" | tee "$name.sha256")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voicepad-models
+          path: android/out/
+      - name: Publish
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Not a version: $VERSION"; exit 1; }
+          gh release create "models-v$VERSION" out/* --target "$GITHUB_SHA" \
+            --title "Android models $VERSION" --notes "See android/models/README.md for how to use it."

@@ -6,6 +6,8 @@ What the VoicePad apps share, in two parts:
   Kotlin, Swift, Python and C#. Today it holds one rule, the transcript guard. No app uses it yet.
 - **`android/engine/`**: on-device models for Android, as one AAR: llama.cpp for text models, and
   Qwen3-ASR on a Snapdragon's neural processor. See its [README](android/engine/README.md).
+- **`android/models/`**: downloads model files on Android and checks them in the background, as a second
+  small AAR. See its [README](android/models/README.md).
 
 ## Try the Rust rules
 
