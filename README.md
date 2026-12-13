@@ -1,6 +1,6 @@
 # voicepad-core
 
-What the VoicePad apps share, in two parts:
+What the VoicePad apps share:
 
 - **`core/`**: the rules every app has to agree on, written once in Rust and called from
   Kotlin, Swift, Python and C#. It holds five rules: the transcript guard, what the model
@@ -10,8 +10,11 @@ What the VoicePad apps share, in two parts:
   Qwen3-ASR on a Snapdragon's neural processor. See its [README](android/engine/README.md).
 - **`android/models/`**: downloads model files on Android and checks them in the background, as a second
   small AAR. See its [README](android/models/README.md).
+- **`android/recorder/`**: captures the microphone — 16 kHz float, up to eight channels, a WAV beside
+  it, meters and routing; pauses and resumes without ending the note, rebuilds a mic that went quiet,
+  and says so when another app takes the microphone. See its [README](android/recorder/README.md).
 - **`android/capability/`**: which speech model suits the languages someone speaks, which to step down to
-  when that one is too slow, and whether the recogniser is behind — decisions only, as a third small AAR.
+  when that one is too slow, and whether the recogniser is behind — decisions only, as a small AAR.
   See its [README](android/capability/README.md).
 - **`android/speech/`**: speaks a reply while it is still being written, one sentence at a time, and stops
   when it is interrupted. See its [README](android/speech/README.md).
