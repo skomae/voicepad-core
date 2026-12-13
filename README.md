@@ -3,9 +3,9 @@
 What the VoicePad apps share:
 
 - **`core/`**: the rules every app has to agree on, written once in Rust and called from
-  Kotlin, Swift, Python and C#. It holds five rules: the transcript guard, what the model
-  says when it heard nothing, the user's own words, the final pass's decisions, and when to
-  start a new note. No app uses it yet.
+  Kotlin, Swift, Python and C#. It holds six rules: the transcript guard, what the model
+  says when it heard nothing, the user's own words, the final pass's decisions, when to
+  start a new note, and whether a short sound stands out of the room. No app uses it yet.
 - **`android/engine/`**: on-device models for Android, as one AAR: llama.cpp for text models, and
   Qwen3-ASR on a Snapdragon's neural processor. See its [README](android/engine/README.md).
 - **`android/models/`**: downloads model files on Android and checks them in the background, as a second
@@ -31,7 +31,7 @@ This builds the library, generates the bindings (UniFFI), and runs every file in
 macOS only: the Rust part has not been built for Android, iPhone, Linux, Windows or the web yet.
 
 Each rule has its own fixture file (`fixtures/transcript_guard.json`,
-`silence_text.json`, `words.json`, `final_pass.json`, `split_timing.json`), and every case
+`silence_text.json`, `words.json`, `final_pass.json`, `split_timing.json`, `room_noise.json`), and every case
 names its rule, so each checker dispatches on it and one run covers all of them.
 `core/tests/fixtures.rs` runs one `#[test]` per rule against the same files, with no tool
 chain beyond cargo.
@@ -163,6 +163,9 @@ Settled by what most existing guards do, and open to change:
 - **A note is never split while the detector is more than one tick (1.2 s) behind the
   recorder.** That one guard is the PR #136 fix, and keeping it in the shared rule is what
   stops a new app reintroducing the bug.
+- **Room noise never drops audio.** Once someone has spoken, a sound of up to 1.1 s and under
+  6 dB over the room no longer holds off the end of the note, but it is still transcribed. Real
+  words were measured 3 to 5 dB over a Mac's room level.
 - **The filler list is the Mac's longer one**, because it was measured on Parakeet noise:
   `mm-hmm`, `mhmm`, `mhm`, `uh-huh` and the rest are answers to silence, not speech.
 

@@ -8,10 +8,10 @@ use serde::Deserialize;
 use serde_json::Value;
 use voicepad_core::{
     FinalLimits, FinalOutcome, PassAction, PassLimits, PassView, SplitRule, SplitView, WordEntry,
-    behind_seconds, cjk_word_count, clean_transcript, correct_words, fillers, final_lost_language,
-    final_problem, final_skip, final_verdict, is_only_fillers, is_speech_segment, is_substantive,
-    max_words, new_words, oldest_waiting, plan_pass, seconds_until_split, settled_up_to,
-    should_split, word_count,
+    behind_seconds, cjk_word_count, clean_transcript, correct_words, counts_as_talking, fillers,
+    final_lost_language, final_problem, final_skip, final_verdict, is_only_fillers,
+    is_speech_segment, is_substantive, max_words, new_words, oldest_waiting, plan_pass,
+    room_level_db, seconds_until_split, settled_up_to, should_split, word_count,
 };
 
 fn read<T: for<'de> Deserialize<'de>>(file: &str) -> Vec<T> {
@@ -421,4 +421,50 @@ fn split_timing_matches_its_fixtures() {
             other => panic!("{}: unknown rule {other}", c.name),
         }
     }
+}
+
+// ------------------------------------------------------------------- room noise
+
+#[derive(Deserialize)]
+struct RoomCase {
+    name: String,
+    rule: String,
+    #[serde(default)]
+    block_levels_db: Vec<f64>,
+    #[serde(default)]
+    has_voice: bool,
+    #[serde(default)]
+    seconds: f64,
+    #[serde(default)]
+    level_db: f64,
+    #[serde(default)]
+    room_db: Option<f64>,
+    expected: Value,
+}
+
+#[test]
+fn room_noise_matches_its_fixtures() {
+    for c in read::<RoomCase>("room_noise.json") {
+        let got = match c.rule.as_str() {
+            "room_level_db" => serde_json::to_value(room_level_db(c.block_levels_db)).unwrap(),
+            "counts_as_talking" => Value::Bool(counts_as_talking(
+                c.has_voice,
+                c.seconds,
+                c.level_db,
+                c.room_db,
+            )),
+            other => panic!("{}: unknown rule {other}", c.name),
+        };
+        assert_eq!(got, c.expected, "{}", c.name);
+    }
+}
+
+#[test]
+fn odd_levels_never_panic() {
+    let mut levels = vec![f64::NAN; 100];
+    assert_eq!(room_level_db(levels.clone()), None);
+    levels.extend([f64::NEG_INFINITY; 60]);
+    assert_eq!(room_level_db(levels), Some(f64::NEG_INFINITY));
+    assert!(counts_as_talking(true, 0.5, f64::NAN, Some(-40.0)));
+    assert!(counts_as_talking(true, f64::NAN, -40.0, Some(-40.0)));
 }

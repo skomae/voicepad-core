@@ -159,6 +159,13 @@ def run(c):
             vp.settled_up_to(c["committed_up_to"], c["detected_up_to"], c["idle"], c["rate"]),
             int,
         )
+    if rule == "room_level_db":
+        return vp.room_level_db(c["block_levels_db"]), "float"
+    if rule == "counts_as_talking":
+        return (
+            vp.counts_as_talking(c["has_voice"], c["seconds"], c["level_db"], c["room_db"]),
+            bool,
+        )
     if rule == "plan_pass":
         return (
             name_of(

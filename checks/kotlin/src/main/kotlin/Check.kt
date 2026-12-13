@@ -218,6 +218,19 @@ private fun verify(c: Map<String, Any>) {
                 rate = c.whole("rate").toInt(),
             ),
         )
+        "room_level_db" -> expectSeconds(
+            c,
+            roomLevelDb(c.list("block_levels_db").map { (it as Number).toDouble() }),
+        )
+        "counts_as_talking" -> expectFlag(
+            c,
+            countsAsTalking(
+                hasVoice = c.flag("has_voice"),
+                seconds = c.number("seconds"),
+                levelDb = c.number("level_db"),
+                roomDb = (c["room_db"] as? Number)?.toDouble(),
+            ),
+        )
         "plan_pass" -> expectName(
             c,
             planPass(

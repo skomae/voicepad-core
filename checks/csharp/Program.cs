@@ -58,6 +58,11 @@ static string? Check(JsonElement c) => Str(c, "rule") switch
         c.GetProperty("pending_ends").EnumerateArray().Select(p => p.GetInt64()).ToArray())),
     "settled_up_to" => Whole(c, VoicepadCoreMethods.SettledUpTo(
         I64(c, "committed_up_to"), I64(c, "detected_up_to"), Bool(c, "idle"), (int)I64(c, "rate"))),
+    "room_level_db" => Seconds(c, VoicepadCoreMethods.RoomLevelDb(
+        c.GetProperty("block_levels_db").EnumerateArray().Select(l => l.GetDouble()).ToArray())),
+    "counts_as_talking" => Flag(c, VoicepadCoreMethods.CountsAsTalking(
+        Bool(c, "has_voice"), Num(c, "seconds"), Num(c, "level_db"),
+        c.GetProperty("room_db").ValueKind == JsonValueKind.Number ? Num(c, "room_db") : null)),
     "plan_pass" => Name(c, VoicepadCoreMethods.PlanPass(
         ViewOf(c), PassOf(c), PassLimitsOf(c), Bool(c, "model_busy"), SplitRuleOf(c)).ToString()),
     _ => "unknown rule",
