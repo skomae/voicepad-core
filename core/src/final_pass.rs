@@ -228,11 +228,20 @@ mod tests {
     #[test]
     fn huge_counts_do_not_overflow() {
         assert_eq!(final_problem(u32::MAX, u32::MAX), None);
-        assert_eq!(final_problem(0, u32::MAX), Some(FinalOutcome::KeptOverTwice));
+        assert_eq!(
+            final_problem(0, u32::MAX),
+            Some(FinalOutcome::KeptOverTwice)
+        );
         // Nothing heard live is `final_verdict`'s first branch, not a ratio problem.
         assert_eq!(final_problem(0, 1), None);
-        assert_eq!(final_problem(u32::MAX, 0), Some(FinalOutcome::KeptHeardNothing));
-        assert_eq!(final_lost_language("你好 世界 再见 大家", "", 4), Some(FinalOutcome::KeptLostLanguage));
+        assert_eq!(
+            final_problem(u32::MAX, 0),
+            Some(FinalOutcome::KeptHeardNothing)
+        );
+        assert_eq!(
+            final_lost_language("你好 世界 再见 大家", "", 4),
+            Some(FinalOutcome::KeptLostLanguage)
+        );
     }
 
     #[test]

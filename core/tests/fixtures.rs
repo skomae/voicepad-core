@@ -8,10 +8,10 @@ use serde::Deserialize;
 use serde_json::Value;
 use voicepad_core::{
     FinalLimits, FinalOutcome, PassAction, PassLimits, PassView, SplitRule, SplitView, WordEntry,
-    behind_seconds, cjk_word_count, clean_transcript, correct_words, fillers,
-    final_lost_language, final_problem, final_skip, final_verdict, is_only_fillers,
-    is_speech_segment, is_substantive, max_words, new_words, oldest_waiting, plan_pass,
-    seconds_until_split, settled_up_to, should_split, word_count,
+    behind_seconds, cjk_word_count, clean_transcript, correct_words, fillers, final_lost_language,
+    final_problem, final_skip, final_verdict, is_only_fillers, is_speech_segment, is_substantive,
+    max_words, new_words, oldest_waiting, plan_pass, seconds_until_split, settled_up_to,
+    should_split, word_count,
 };
 
 fn read<T: for<'de> Deserialize<'de>>(file: &str) -> Vec<T> {
@@ -135,7 +135,8 @@ fn words_matches_its_fixtures() {
                 assert_eq!(correct_words(&once, entries), once, "{} (twice)", c.name);
             }
             "new_words" => {
-                let got = serde_json::to_value(new_words(&c.before, &c.after, c.known.clone())).unwrap();
+                let got =
+                    serde_json::to_value(new_words(&c.before, &c.after, c.known.clone())).unwrap();
                 assert_eq!(got, c.expected, "{}", c.name);
             }
             other => panic!("{}: unknown rule {other}", c.name),
@@ -372,7 +373,11 @@ fn split_timing_matches_its_fixtures() {
                 match (got, expected) {
                     (None, None) => {}
                     (Some(got), Some(expected)) => {
-                        assert!((got - expected).abs() < 1e-9, "{}: {got} != {expected}", c.name)
+                        assert!(
+                            (got - expected).abs() < 1e-9,
+                            "{}: {got} != {expected}",
+                            c.name
+                        )
                     }
                     _ => panic!("{}: {got:?} != {expected:?}", c.name),
                 }
@@ -387,7 +392,9 @@ fn split_timing_matches_its_fixtures() {
                 assert_eq!(Value::from(got), c.expected, "{}", c.name);
             }
             "oldest_waiting" => {
-                let got = serde_json::to_value(oldest_waiting(c.in_flight_end, c.pending_ends.clone())).unwrap();
+                let got =
+                    serde_json::to_value(oldest_waiting(c.in_flight_end, c.pending_ends.clone()))
+                        .unwrap();
                 assert_eq!(got, c.expected, "{}", c.name);
             }
             "settled_up_to" => {
@@ -395,7 +402,7 @@ fn split_timing_matches_its_fixtures() {
                 assert_eq!(Value::from(got), c.expected, "{}", c.name);
             }
             "plan_pass" => {
-                let pass = c.has_pass.then(|| PassView {
+                let pass = c.has_pass.then_some(PassView {
                     heard_up_to: c.heard_up_to,
                     running: c.pass_running,
                     finished: c.pass_finished,

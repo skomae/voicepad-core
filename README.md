@@ -3,7 +3,9 @@
 What the VoicePad apps share, in two parts:
 
 - **`core/`**: the rules every app has to agree on, written once in Rust and called from
-  Kotlin, Swift, Python and C#. Today it holds one rule, the transcript guard. No app uses it yet.
+  Kotlin, Swift, Python and C#. It holds five rules: the transcript guard, what the model
+  says when it heard nothing, the user's own words, the final pass's decisions, and when to
+  start a new note. No app uses it yet.
 - **`android/engine/`**: on-device models for Android, as one AAR: llama.cpp for text models, and
   Qwen3-ASR on a Snapdragon's neural processor. See its [README](android/engine/README.md).
 - **`android/models/`**: downloads model files on Android and checks them in the background, as a second
@@ -16,9 +18,18 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 checks/run.sh
 ```
 
-This builds the library, generates the bindings (UniFFI), and runs
-`fixtures/transcript_guard.json` through Rust, Python, Swift and Kotlin. It covers
+This builds the library, generates the bindings (UniFFI), and runs every file in
+`fixtures/` through Rust, Python, Swift, Kotlin and C#. It covers
 macOS only: the Rust part has not been built for Android, iPhone, Linux, Windows or the web yet.
+
+Each rule has its own fixture file (`fixtures/transcript_guard.json`,
+`silence_text.json`, `words.json`, `final_pass.json`, `split_timing.json`), and every case
+names its rule, so each checker dispatches on it and one run covers all of them.
+`core/tests/fixtures.rs` runs one `#[test]` per rule against the same files, with no tool
+chain beyond cargo.
+
+Outcome names are the Rust enum variants (`KeptTooShort`, `Take`), never the UI strings: the
+same event is worded differently in each app, and each app maps these names to its own words.
 
 C# is checked too when its generator is on the `PATH` (and skipped with a message when
 it is not). `--locked` matters: without it the generator does not compile.
@@ -136,6 +147,16 @@ Settled by what most existing guards do, and open to change:
   would mean phones already behave this way, but that has not been checked on a device.
 - Accents are compared as written. Swift treats composed and decomposed é as equal.
 - The unit separator (U+001F) is not whitespace. Python says it is.
+- **The dictionary is a list of pairs, `spoken → written`.** A bare spelling entry — what
+  VoicePad and Apple store today — is the case where the two are equal, so the migration is
+  mechanical. This is the one signature that changes their stored format.
+- **Auto-split carries "every N minutes" in the shared rule** although Android has no such
+  mode yet; an app still chooses which modes it offers. The default stays 3 s (5 s on Linux).
+- **A note is never split while the detector is more than one tick (1.2 s) behind the
+  recorder.** That one guard is the PR #136 fix, and keeping it in the shared rule is what
+  stops a new app reintroducing the bug.
+- **The filler list is the Mac's longer one**, because it was measured on Parakeet noise:
+  `mm-hmm`, `mhmm`, `mhm`, `uh-huh` and the rest are answers to silence, not speech.
 
 Open:
 

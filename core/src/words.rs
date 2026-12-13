@@ -250,9 +250,12 @@ impl Entries {
         }
         // Longer phrases first, so "Claude Code" wins over "Claude".
         entries.sort_by(|a, b| {
-            b.spoken_words
-                .cmp(&a.spoken_words)
-                .then(b.spoken_key.chars().count().cmp(&a.spoken_key.chars().count()))
+            b.spoken_words.cmp(&a.spoken_words).then(
+                b.spoken_key
+                    .chars()
+                    .count()
+                    .cmp(&a.spoken_key.chars().count()),
+            )
         });
         let max_words = entries.iter().map(|e| e.spoken_words).max().unwrap_or(0);
         Self { entries, max_words }
@@ -333,7 +336,13 @@ mod tests {
 
     #[test]
     fn a_bare_entry_fixes_spelling_and_phrases() {
-        assert_eq!(correct_words("chat gpt is down", bare(&["ChatGPT"])), "ChatGPT is down");
-        assert_eq!(correct_words("voice pad rocks", bare(&["VoicePad"])), "VoicePad rocks");
+        assert_eq!(
+            correct_words("chat gpt is down", bare(&["ChatGPT"])),
+            "ChatGPT is down"
+        );
+        assert_eq!(
+            correct_words("voice pad rocks", bare(&["VoicePad"])),
+            "VoicePad rocks"
+        );
     }
 }

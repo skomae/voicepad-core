@@ -79,19 +79,32 @@ pub fn should_split(
         return false;
     }
     let silence = silence_seconds(rule, custom_seconds);
-    let since_note = seconds(view.detected_up_to.saturating_sub(view.note_start), view.rate);
+    let since_note = seconds(
+        view.detected_up_to.saturating_sub(view.note_start),
+        view.rate,
+    );
     let pause = pause_seconds_after_voice(view);
     match rule {
         SplitRule::Off => false,
-        SplitRule::Silence { .. } => {
-            silence > 0.0 && !view.speaking && pause >= silence
-        }
-        SplitRule::Every { minutes } => {
-            every_fires(minutes, since_note, pause, view.speaking, pause_seconds, grace_seconds)
-        }
+        SplitRule::Silence { .. } => silence > 0.0 && !view.speaking && pause >= silence,
+        SplitRule::Every { minutes } => every_fires(
+            minutes,
+            since_note,
+            pause,
+            view.speaking,
+            pause_seconds,
+            grace_seconds,
+        ),
         SplitRule::EveryOrSilence { minutes, .. } => {
             (silence > 0.0 && !view.speaking && pause >= silence)
-                || every_fires(minutes, since_note, pause, view.speaking, pause_seconds, grace_seconds)
+                || every_fires(
+                    minutes,
+                    since_note,
+                    pause,
+                    view.speaking,
+                    pause_seconds,
+                    grace_seconds,
+                )
         }
     }
 }
@@ -114,16 +127,33 @@ pub fn seconds_until_split(
         return Some(0.0);
     }
     let silence = silence_seconds(rule, custom_seconds);
-    let since_note = seconds(view.detected_up_to.saturating_sub(view.note_start), view.rate);
+    let since_note = seconds(
+        view.detected_up_to.saturating_sub(view.note_start),
+        view.rate,
+    );
     let pause = pause_seconds_after_voice(view);
     match rule {
         SplitRule::Off => None,
-        SplitRule::Silence { .. } => (silence > 0.0 && !view.speaking).then(|| (silence - pause).max(0.0)),
-        SplitRule::Every { minutes } => {
-            Some(every_seconds_left(minutes, since_note, pause, view.speaking, pause_seconds, grace_seconds))
+        SplitRule::Silence { .. } => {
+            (silence > 0.0 && !view.speaking).then(|| (silence - pause).max(0.0))
         }
+        SplitRule::Every { minutes } => Some(every_seconds_left(
+            minutes,
+            since_note,
+            pause,
+            view.speaking,
+            pause_seconds,
+            grace_seconds,
+        )),
         SplitRule::EveryOrSilence { minutes, .. } => {
-            let every = every_seconds_left(minutes, since_note, pause, view.speaking, pause_seconds, grace_seconds);
+            let every = every_seconds_left(
+                minutes,
+                since_note,
+                pause,
+                view.speaking,
+                pause_seconds,
+                grace_seconds,
+            );
             let by_silence = (silence > 0.0 && !view.speaking).then(|| (silence - pause).max(0.0));
             Some(match by_silence {
                 Some(by_silence) => by_silence.min(every),
@@ -286,7 +316,10 @@ pub fn plan_pass(
     if model_busy {
         return PassAction::WaitForModel;
     }
-    let heard_seconds = seconds(view.detected_up_to.saturating_sub(view.note_start), view.rate);
+    let heard_seconds = seconds(
+        view.detected_up_to.saturating_sub(view.note_start),
+        view.rate,
+    );
     if heard_seconds < MIN_EARLY_SECONDS || heard_seconds > limits.max_seconds {
         return PassAction::Nothing;
     }
@@ -323,7 +356,11 @@ fn silence_seconds(rule: SplitRule, custom_seconds: f64) -> f64 {
 /// How long since someone last spoke, in seconds. Negative positions (which cannot happen)
 /// read as no pause at all rather than a huge one.
 fn pause_seconds_after_voice(view: SplitView) -> f64 {
-    seconds(view.detected_up_to.saturating_sub(view.last_voice_end), view.rate).max(0.0)
+    seconds(
+        view.detected_up_to.saturating_sub(view.last_voice_end),
+        view.rate,
+    )
+    .max(0.0)
 }
 
 /// The every-N rule: at the first pause of `pause_seconds` after the interval, or
@@ -370,7 +407,11 @@ fn every_seconds_left(
 
 /// `samples` at `rate` as seconds, 0 when the rate is not usable.
 fn seconds(samples: i64, rate: i32) -> f64 {
-    if rate <= 0 { 0.0 } else { samples as f64 / f64::from(rate) }
+    if rate <= 0 {
+        0.0
+    } else {
+        samples as f64 / f64::from(rate)
+    }
 }
 
 #[cfg(test)]
@@ -389,8 +430,17 @@ mod tests {
             speaking: false,
             rate: i32::MIN,
         };
-        assert!(!should_split(view, SplitRule::Silence { seconds: 3.0 }, 0.7, 60.0, 0.0));
-        assert_eq!(seconds_until_split(view, SplitRule::Silence { seconds: 3.0 }, 0.7, 60.0, 0.0), None);
+        assert!(!should_split(
+            view,
+            SplitRule::Silence { seconds: 3.0 },
+            0.7,
+            60.0,
+            0.0
+        ));
+        assert_eq!(
+            seconds_until_split(view, SplitRule::Silence { seconds: 3.0 }, 0.7, 60.0, 0.0),
+            None
+        );
         assert_eq!(
             plan_pass(
                 view,
@@ -406,7 +456,10 @@ mod tests {
             PassAction::Nothing
         );
         assert_eq!(behind_seconds(i64::MIN, Some(i64::MAX), 1, 20), 0);
-        assert_eq!(settled_up_to(i64::MIN, i64::MAX, true, i32::MAX), i64::MAX - 2 * i64::from(i32::MAX));
+        assert_eq!(
+            settled_up_to(i64::MIN, i64::MAX, true, i32::MAX),
+            i64::MAX - 2 * i64::from(i32::MAX)
+        );
     }
 
     /// The one guard that stops PR #136 happening again in a new app.
@@ -421,7 +474,13 @@ mod tests {
             speaking: false,
             rate: 1000,
         };
-        assert!(!should_split(view, SplitRule::Silence { seconds: 3.0 }, 0.7, 60.0, 0.0));
+        assert!(!should_split(
+            view,
+            SplitRule::Silence { seconds: 3.0 },
+            0.7,
+            60.0,
+            0.0
+        ));
         // The same view judged from what was recorded would split: 20 s of silence.
         assert!(should_split(
             SplitView {
