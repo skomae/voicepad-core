@@ -42,6 +42,7 @@ val model = blind.load(listOf(ModelFile(fetched.file, source.sha256)), onDamaged
 - **Copy a model elsewhere only once it's checked**, and leave out `*.checked`, `*.unchecked`, `*.part` and `*.part.from`.
 - **Archives:** `fetchAndUnpack` returns only when the archive was found whole, because what was unpacked has no
   published hash of its own. Hashing happens during the download, so this costs no waiting.
+- **Sign-in tokens** go in `ModelSource.token`. Only the site in `url` gets it, never one it redirects to.
 - Download one file to one place at a time.
 
 ## Build it

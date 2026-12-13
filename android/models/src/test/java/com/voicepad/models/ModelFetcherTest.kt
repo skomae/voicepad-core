@@ -219,6 +219,32 @@ class ModelFetcherTest {
         assertEquals(emptyList<String>(), dest.parentFile!!.list()!!.toList())
     }
 
+    @Test fun `a token goes to its own site and not where that redirects`() = test {
+        FileServer(byteArrayOf()).use { front ->
+            front.redirectTo = server.url
+            server.cutAfter += 1_000_000
+            val got = fetcher.fetch(source().copy(url = front.url, token = "secret"), dest, "Model")
+            assertTrue(got.whole.await())
+            assertEquals(listOf("Bearer secret", "Bearer secret"), front.tokens.toList())
+            assertEquals(listOf("", ""), server.tokens.toList())
+            assertEquals(listOf("", "bytes=1000000-"), server.ranges.toList())
+        }
+        assertFalse("secret" in source().copy(token = "secret").toString())
+    }
+
+    @Test fun `redirects on the same site, but not forever`() = test {
+        server.redirectTo = "/model.bin"
+        assertTrue(runCatching { ModelFetcher(scope, attempts = 1).fetch(source().copy(token = "t"), dest, "Model") }.exceptionOrNull() is IOException)
+        assertEquals(List(11) { "Bearer t" }, server.tokens.toList())
+    }
+
+    @Test fun `knows one site from another`() {
+        fun same(a: String, b: String) = ModelFetcher.sameSite(java.net.URL(a), java.net.URL(b))
+        assertTrue(same("https://huggingface.co/a", "https://HuggingFace.co:443/b"))
+        assertFalse(same("https://huggingface.co/a", "http://huggingface.co/a"))
+        assertFalse(same("https://huggingface.co/a", "https://cdn.huggingface.co/a"))
+    }
+
     @Test fun `tiny files win no race against their own rename`() = test {
         server.content = byteArrayOf(1, 2, 3)
         repeat(200) {

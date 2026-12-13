@@ -24,8 +24,14 @@ import java.net.URL
  * Where a model file comes from. Give [sha256] whenever the publisher states it, with a [url]
  * that always serves that exact file (a release asset, or a Hugging Face link with the commit in
  * it rather than `main`): a newer file there would otherwise look damaged.
+ *
+ * [token] is for files behind a sign-in, sent as a bearer token. Only [url]'s own site gets it,
+ * never one it redirects to.
  */
-data class ModelSource(val url: String, val bytes: Long? = null, val sha256: String? = null)
+data class ModelSource(val url: String, val bytes: Long? = null, val sha256: String? = null, val token: String? = null) {
+    /** Leaves out the token, so it can't end up in a log. */
+    override fun toString() = "ModelSource($url, $bytes bytes, $sha256)"
+}
 
 /** The server's answer means trying again won't help. */
 class DownloadRefusedException(val status: Int, url: String) : IOException("HTTP $status downloading $url")
@@ -164,20 +170,26 @@ class ModelFetcher(
     private suspend fun attempt(source: ModelSource, part: Part, growing: GrowingFile, report: (Double) -> Unit): Unit = coroutineScope {
         val have = part.file.length()
         if (source.bytes != null && have == source.bytes) return@coroutineScope
-        val connection = URL(source.url).openConnection() as HttpURLConnection
+        var connection: HttpURLConnection? = null
         // A blocked read doesn't notice that it was cancelled; closing the connection wakes it.
-        val watch = launch { try { awaitCancellation() } finally { connection.disconnect() } }
+        val watch = launch { try { awaitCancellation() } finally { connection?.disconnect() } }
         try {
-            connection.connectTimeout = 30_000
-            connection.readTimeout = readTimeoutMs
-            connection.instanceFollowRedirects = true
-            // Compressed, the byte positions would be those of the compressed stream.
-            connection.setRequestProperty("Accept-Encoding", "identity")
-            if (have > 0) {
-                connection.setRequestProperty("Range", "bytes=$have-")
-                part.tag?.let { connection.setRequestProperty("If-Range", it) }
+            var url = URL(source.url)
+            var status: Int
+            var redirects = 0
+            // Followed here, not by HttpURLConnection: it won't go from http to https, and the
+            // token must stay with the first site.
+            while (true) {
+                ensureActive()
+                connection = connect(source, url, have, part.tag)
+                status = connection.responseCode
+                val next = connection.getHeaderField("Location")
+                if (status !in REDIRECTS || next == null) break
+                if (++redirects > 10) throw IOException("Too many redirects downloading ${source.url}")
+                connection.disconnect()
+                url = URL(url, next)
+                if (url.protocol != "https" && url.protocol != "http") throw DownloadRefusedException(status, source.url)
             }
-            val status = connection.responseCode
             if (status == 416) {
                 val total = connection.getHeaderField("Content-Range")?.substringAfter("*/", "")?.toLongOrNull()
                 // Everything was already here: the app was closed just before the rename.
@@ -239,7 +251,20 @@ class ModelFetcher(
             throw IOException("The connection failed.", e)
         } finally {
             watch.cancel()
-            connection.disconnect()
+            connection?.disconnect()
+        }
+    }
+
+    private fun connect(source: ModelSource, url: URL, have: Long, tag: String?) = (url.openConnection() as HttpURLConnection).apply {
+        connectTimeout = 30_000
+        readTimeout = readTimeoutMs
+        instanceFollowRedirects = false
+        // Compressed, the byte positions would be those of the compressed stream.
+        setRequestProperty("Accept-Encoding", "identity")
+        if (!source.token.isNullOrBlank() && sameSite(url, URL(source.url))) setRequestProperty("Authorization", "Bearer ${source.token.trim()}")
+        if (have > 0) {
+            setRequestProperty("Range", "bytes=$have-")
+            tag?.let { setRequestProperty("If-Range", it) }
         }
     }
 
@@ -275,6 +300,12 @@ class ModelFetcher(
     }
 
     internal companion object {
+        private val REDIRECTS = setOf(301, 302, 303, 307, 308)
+
+        /** Protocol and port count too: a token sent over https must not repeat over http. */
+        fun sameSite(a: URL, b: URL) = a.protocol == b.protocol && a.host.equals(b.host, ignoreCase = true) &&
+            (if (a.port < 0) a.defaultPort else a.port) == (if (b.port < 0) b.defaultPort else b.port)
+
         /** First byte and total length in `bytes 100-199/200`; null when either is missing. */
         fun contentRange(header: String?): Pair<Long, Long>? {
             val match = header?.let { Regex("""bytes\s+(\d+)-\d+/(\d+)""", RegexOption.IGNORE_CASE).matchEntire(it.trim()) } ?: return null

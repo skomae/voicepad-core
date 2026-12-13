@@ -21,6 +21,9 @@ class FileServer(@Volatile var content: ByteArray) : Closeable {
     private val gate = Object()
     /** The Range header of every request, "" when it had none. */
     val ranges = CopyOnWriteArrayList<String>()
+    /** The same for the Authorization header. */
+    val tokens = CopyOnWriteArrayList<String>()
+    @Volatile var redirectTo: String? = null
 
     private val socket = ServerSocket(0)
     val url get() = "http://127.0.0.1:${socket.localPort}/model.bin"
@@ -38,6 +41,11 @@ class FileServer(@Volatile var content: ByteArray) : Closeable {
             .mapNotNull { line -> line.split(": ", limit = 2).takeIf { it.size == 2 } }.associate { it[0].lowercase() to it[1] }
         val out = s.getOutputStream()
         ranges += headers["range"].orEmpty()
+        tokens += headers["authorization"].orEmpty()
+        redirectTo?.let {
+            out.write("HTTP/1.1 302 Found\r\nLocation: $it\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+            return
+        }
         if (statuses.isNotEmpty()) {
             out.write("HTTP/1.1 ${statuses.removeAt(0)} No\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
             return
