@@ -200,6 +200,12 @@ func check(_ c: [String: Any]) {
                                    detectedUpTo: whole(c, "detected_up_to"),
                                    idle: flag(c, "idle"),
                                    rate: Int32(whole(c, "rate"))))
+    case "room_level_db":
+        expectSeconds(c, roomLevelDb(blockLevelsDb: (c["block_levels_db"] as! [NSNumber]).map { $0.doubleValue }))
+    case "counts_as_talking":
+        expectFlag(c, countsAsTalking(hasVoice: flag(c, "has_voice"), seconds: number(c, "seconds"),
+                                      levelDb: number(c, "level_db"),
+                                      roomDb: (c["room_db"] as? NSNumber)?.doubleValue))
     case "plan_pass":
         let got = planPass(view: view(c), pass: passView(c), limits: passLimits(c),
                            modelBusy: flag(c, "model_busy"), rule: splitRule(c))
