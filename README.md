@@ -10,6 +10,9 @@ What the VoicePad apps share, in two parts:
   Qwen3-ASR on a Snapdragon's neural processor. See its [README](android/engine/README.md).
 - **`android/models/`**: downloads model files on Android and checks them in the background, as a second
   small AAR. See its [README](android/models/README.md).
+- **`android/capability/`**: which speech model suits the languages someone speaks, which to step down to
+  when that one is too slow, and whether the recogniser is behind — decisions only, as a third small AAR.
+  See its [README](android/capability/README.md).
 
 ## Try the Rust rules
 

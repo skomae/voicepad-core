@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "voicepad-core"
-include(":engine", ":models", ":recorder")
+include(":engine", ":models", ":recorder", ":capability")
