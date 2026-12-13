@@ -262,12 +262,14 @@ pub enum PassAction {
 /// What to do at this pause, given the pass that exists (if any).
 ///
 /// The order below is the rule and the fixtures pin it:
-/// split off → nothing; speaking → stop and restart a pass, else nothing; nothing said
-/// yet → nothing; a pass covering exactly what was said → take it if finished, keep it if
-/// running; a pass for an older pause → stop and restart; model busy → let a running pass
-/// finish (or keep waiting on it), otherwise wait for the model; too short, too long or
-/// nothing heard → nothing; a predicted pass longer than the wait budget → nothing; else
-/// start early.
+///
+/// split off → nothing; speaking → stop and restart a pass, else nothing; nothing said yet
+/// → nothing; a pass covering exactly what was said → take it if finished, keep it if
+/// running; a running pass while the model is busy with another note → keep it (or let it
+/// finish when it cannot be stopped, rather than spend a stop that buys nothing); any other
+/// pass → stop and restart; no pass and the model busy → wait for the model; too short, too
+/// long or nothing heard → nothing; a predicted pass longer than the wait budget → nothing;
+/// else start early.
 ///
 /// "The live editor is open" and "the live text is empty" are native state, so they are
 /// not part of this decision: an app that has either does not call the planner.
