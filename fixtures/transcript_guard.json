@@ -1,170 +1,198 @@
 [
  {
   "name": "runaway keeps what the audio could hold",
+  "rule": "clean_transcript",
   "text": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70 w71 w72 w73 w74 w75 w76 w77 w78 w79 w80 w81 w82 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94 w95 w96 w97 w98 w99 w100 w101 w102 w103 w104 w105 w106 w107 w108 w109 w110 w111 w112 w113 w114 w115 w116 w117 w118 w119 w120 w121 w122 w123 w124 w125 w126 w127 w128 w129 w130 w131 w132 w133 w134 w135 w136 w137 w138 w139 w140 w141 w142 w143 w144 w145 w146 w147 w148 w149 w150 w151 w152 w153 w154 w155 w156 w157 w158 w159 w160 w161 w162 w163 w164 w165 w166 w167 w168 w169 w170 w171 w172 w173 w174 w175 w176 w177 w178 w179 w180 w181 w182 w183 w184 w185 w186 w187 w188 w189 w190 w191 w192 w193 w194 w195 w196 w197 w198 w199 w200",
   "seconds": 5.0,
   "expected": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38"
  },
  {
   "name": "phrase repeated back to back kept once",
+  "rule": "clean_transcript",
   "text": "the cat sat on the mat the cat sat on the mat the cat sat on the mat the cat sat on the mat",
   "seconds": 60.0,
   "expected": "the cat sat on the mat"
  },
  {
   "name": "loop then real words",
+  "rule": "clean_transcript",
   "text": "this is a test this is a test this is a test and then it stopped",
   "seconds": 60.0,
   "expected": "this is a test and then it stopped"
  },
  {
   "name": "real repetition left alone",
+  "rule": "clean_transcript",
   "text": "no no no, I said no",
   "seconds": 3.0,
   "expected": "no no no, I said no"
  },
  {
   "name": "three-word phrase is speech",
+  "rule": "clean_transcript",
   "text": "thank you very thank you very thank you very",
   "seconds": 10.0,
   "expected": "thank you very thank you very thank you very"
  },
  {
   "name": "short fast utterance not cut",
+  "rule": "clean_transcript",
   "text": "one two three four five six seven eight",
   "seconds": 1.0,
   "expected": "one two three four five six seven eight"
  },
  {
   "name": "normal text byte for byte",
+  "rule": "clean_transcript",
   "text": "First line.\nSecond line, with  double  spaces.",
   "seconds": 10.0,
   "expected": "First line.\nSecond line, with  double  spaces."
  },
  {
   "name": "no spaces never counted",
-  "text": "\u4eca\u5929\u5929\u6c14\u5f88\u597d\u6211\u4eec\u53bb\u516c\u56ed\u6563\u6b65\u5427\u4eca\u5929\u5929\u6c14\u5f88\u597d\u6211\u4eec\u53bb\u516c\u56ed\u6563\u6b65\u5427\u4eca\u5929\u5929\u6c14\u5f88\u597d\u6211\u4eec\u53bb\u516c\u56ed\u6563\u6b65\u5427\u4eca\u5929\u5929\u6c14\u5f88\u597d\u6211\u4eec\u53bb\u516c\u56ed\u6563\u6b65\u5427",
+  "rule": "clean_transcript",
+  "text": "今天天气很好我们去公园散步吧今天天气很好我们去公园散步吧今天天气很好我们去公园散步吧今天天气很好我们去公园散步吧",
   "seconds": 2.0,
-  "expected": "\u4eca\u5929\u5929\u6c14\u5f88\u597d\u6211\u4eec\u53bb\u516c\u56ed\u6563\u6b65\u5427\u4eca\u5929\u5929\u6c14\u5f88\u597d\u6211\u4eec\u53bb\u516c\u56ed\u6563\u6b65\u5427\u4eca\u5929\u5929\u6c14\u5f88\u597d\u6211\u4eec\u53bb\u516c\u56ed\u6563\u6b65\u5427\u4eca\u5929\u5929\u6c14\u5f88\u597d\u6211\u4eec\u53bb\u516c\u56ed\u6563\u6b65\u5427"
+  "expected": "今天天气很好我们去公园散步吧今天天气很好我们去公园散步吧今天天气很好我们去公园散步吧今天天气很好我们去公园散步吧"
  },
  {
   "name": "empty",
+  "rule": "clean_transcript",
   "text": "",
   "seconds": 3.0,
   "expected": ""
  },
  {
   "name": "blank",
+  "rule": "clean_transcript",
   "text": "  \n ",
   "seconds": 3.0,
   "expected": "  \n "
  },
  {
   "name": "single-word loop",
+  "rule": "clean_transcript",
   "text": "all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all all",
   "seconds": 60.0,
   "expected": "all all all all"
  },
  {
   "name": "twelve-word loop",
+  "rule": "clean_transcript",
   "text": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12",
   "seconds": 60.0,
   "expected": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12"
  },
  {
   "name": "thirteen-word loop is too long to see",
+  "rule": "clean_transcript",
   "text": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13",
   "seconds": 60.0,
   "expected": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13"
  },
  {
   "name": "exactly at the limit",
+  "rule": "clean_transcript",
   "text": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12",
   "seconds": 1.0,
   "expected": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12"
  },
  {
   "name": "one past the limit",
+  "rule": "clean_transcript",
   "text": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13",
   "seconds": 1.0,
   "expected": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12"
  },
  {
   "name": "negative seconds",
+  "rule": "clean_transcript",
   "text": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10",
   "seconds": -3.0,
   "expected": "w1 w2 w3 w4 w5 w6"
  },
  {
   "name": "zero seconds",
+  "rule": "clean_transcript",
   "text": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10",
   "seconds": 0.0,
   "expected": "w1 w2 w3 w4 w5 w6"
  },
  {
   "name": "surrounding whitespace lost only when cut",
+  "rule": "clean_transcript",
   "text": "  the cat sat on the mat the cat sat on the mat\n",
   "seconds": 60.0,
   "expected": "the cat sat on the mat"
  },
  {
   "name": "case differs so not a loop",
+  "rule": "clean_transcript",
   "text": "The cat sat down the cat sat down",
   "seconds": 60.0,
   "expected": "The cat sat down the cat sat down"
  },
  {
   "name": "ideographic space loop",
-  "text": "\u4eca\u65e5\u306f\u3000\u3068\u3066\u3082\u3000\u3044\u3044\u3000\u5929\u6c17\u3000\u4eca\u65e5\u306f\u3000\u3068\u3066\u3082\u3000\u3044\u3044\u3000\u5929\u6c17\u3000\u4eca\u65e5\u306f\u3000\u3068\u3066\u3082\u3000\u3044\u3044\u3000\u5929\u6c17",
+  "rule": "clean_transcript",
+  "text": "今日は　とても　いい　天気　今日は　とても　いい　天気　今日は　とても　いい　天気",
   "seconds": 60.0,
-  "expected": "\u4eca\u65e5\u306f \u3068\u3066\u3082 \u3044\u3044 \u5929\u6c17"
+  "expected": "今日は とても いい 天気"
  },
  {
   "name": "ideographic space runaway",
-  "text": "\u8a9e0\u3000\u8a9e1\u3000\u8a9e2\u3000\u8a9e3\u3000\u8a9e4\u3000\u8a9e5\u3000\u8a9e6\u3000\u8a9e7\u3000\u8a9e8\u3000\u8a9e9\u3000\u8a9e10\u3000\u8a9e11\u3000\u8a9e12\u3000\u8a9e13\u3000\u8a9e14\u3000\u8a9e15\u3000\u8a9e16\u3000\u8a9e17\u3000\u8a9e18\u3000\u8a9e19\u3000\u8a9e20\u3000\u8a9e21\u3000\u8a9e22\u3000\u8a9e23\u3000\u8a9e24\u3000\u8a9e25\u3000\u8a9e26\u3000\u8a9e27\u3000\u8a9e28\u3000\u8a9e29",
+  "rule": "clean_transcript",
+  "text": "語0　語1　語2　語3　語4　語5　語6　語7　語8　語9　語10　語11　語12　語13　語14　語15　語16　語17　語18　語19　語20　語21　語22　語23　語24　語25　語26　語27　語28　語29",
   "seconds": 1.0,
-  "expected": "\u8a9e0 \u8a9e1 \u8a9e2 \u8a9e3 \u8a9e4 \u8a9e5 \u8a9e6 \u8a9e7 \u8a9e8 \u8a9e9 \u8a9e10 \u8a9e11"
+  "expected": "語0 語1 語2 語3 語4 語5 語6 語7 語8 語9 語10 語11"
  },
  {
   "name": "no-break space loop",
-  "text": "one\u00a0two\u00a0three\u00a0four\u00a0one\u00a0two\u00a0three\u00a0four\u00a0one\u00a0two\u00a0three\u00a0four",
+  "rule": "clean_transcript",
+  "text": "one two three four one two three four one two three four",
   "seconds": 60.0,
   "expected": "one two three four"
  },
  {
   "name": "narrow no-break space (French) loop",
-  "text": "un\u202fdeux\u202ftrois\u202fquatre\u202fun\u202fdeux\u202ftrois\u202fquatre\u202fun\u202fdeux\u202ftrois\u202fquatre",
+  "rule": "clean_transcript",
+  "text": "un deux trois quatre un deux trois quatre un deux trois quatre",
   "seconds": 60.0,
   "expected": "un deux trois quatre"
  },
  {
   "name": "zero-width space is not whitespace",
-  "text": "a\u200bb\u200bc\u200bd\u200ba\u200bb\u200bc\u200bd\u200ba\u200bb\u200bc\u200bd",
+  "rule": "clean_transcript",
+  "text": "a​b​c​d​a​b​c​d​a​b​c​d",
   "seconds": 60.0,
-  "expected": "a\u200bb\u200bc\u200bd\u200ba\u200bb\u200bc\u200bd\u200ba\u200bb\u200bc\u200bd"
+  "expected": "a​b​c​d​a​b​c​d​a​b​c​d"
  },
  {
   "name": "next-line control loop",
-  "text": "a\u0085b\u0085c\u0085d\u0085a\u0085b\u0085c\u0085d\u0085a\u0085b\u0085c\u0085d",
+  "rule": "clean_transcript",
+  "text": "abcdabcdabcd",
   "seconds": 60.0,
   "expected": "a b c d"
  },
  {
   "name": "vertical tab loop",
+  "rule": "clean_transcript",
   "text": "a\u000bb\u000bc\u000bd\u000ba\u000bb\u000bc\u000bd\u000ba\u000bb\u000bc\u000bd",
   "seconds": 60.0,
   "expected": "a b c d"
  },
  {
   "name": "unit separator loop",
+  "rule": "clean_transcript",
   "text": "a\u001fb\u001fc\u001fd\u001fa\u001fb\u001fc\u001fd\u001fa\u001fb\u001fc\u001fd",
   "seconds": 60.0,
   "expected": "a\u001fb\u001fc\u001fd\u001fa\u001fb\u001fc\u001fd\u001fa\u001fb\u001fc\u001fd"
  },
  {
   "name": "combining accents: composed vs decomposed",
-  "text": "caf\u00e9 is very nice cafe\u0301 is very nice",
+  "rule": "clean_transcript",
+  "text": "café is very nice café is very nice",
   "seconds": 60.0,
-  "expected": "caf\u00e9 is very nice cafe\u0301 is very nice"
+  "expected": "café is very nice café is very nice"
  }
 ]

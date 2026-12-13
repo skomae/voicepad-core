@@ -1,0 +1,645 @@
+[
+ {
+  "name": "chat gpt is down",
+  "rule": "correct_words",
+  "text": "chat gpt is down",
+  "entries": [
+   {
+    "spoken": "ChatGPT",
+    "written": "ChatGPT"
+   }
+  ],
+  "expected": "ChatGPT is down"
+ },
+ {
+  "name": "voice pad rocks",
+  "rule": "correct_words",
+  "text": "voice pad rocks",
+  "entries": [
+   {
+    "spoken": "VoicePad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": "VoicePad rocks"
+ },
+ {
+  "name": "Chat-GPT is down",
+  "rule": "correct_words",
+  "text": "Chat-GPT is down",
+  "entries": [
+   {
+    "spoken": "ChatGPT",
+    "written": "ChatGPT"
+   }
+  ],
+  "expected": "ChatGPT is down"
+ },
+ {
+  "name": "chatgpt is down",
+  "rule": "correct_words",
+  "text": "chatgpt is down",
+  "entries": [
+   {
+    "spoken": "ChatGPT",
+    "written": "ChatGPT"
+   }
+  ],
+  "expected": "ChatGPT is down"
+ },
+ {
+  "name": "ChatGPT is down",
+  "rule": "correct_words",
+  "text": "ChatGPT is down",
+  "entries": [
+   {
+    "spoken": "ChatGPT",
+    "written": "ChatGPT"
+   }
+  ],
+  "expected": "ChatGPT is down"
+ },
+ {
+  "name": "microsfot word",
+  "rule": "correct_words",
+  "text": "microsfot word",
+  "entries": [
+   {
+    "spoken": "microsoft",
+    "written": "microsoft"
+   }
+  ],
+  "expected": "microsfot word"
+ },
+ {
+  "name": "Jordon called",
+  "rule": "correct_words",
+  "text": "Jordon called",
+  "entries": [
+   {
+    "spoken": "Jordan",
+    "written": "Jordan"
+   }
+  ],
+  "expected": "Jordon called"
+ },
+ {
+  "name": "Kubernetis is down",
+  "rule": "correct_words",
+  "text": "Kubernetis is down",
+  "entries": [
+   {
+    "spoken": "Kubernetes",
+    "written": "Kubernetes"
+   }
+  ],
+  "expected": "Kubernetes is down"
+ },
+ {
+  "name": "Kubenetes is down",
+  "rule": "correct_words",
+  "text": "Kubenetes is down",
+  "entries": [
+   {
+    "spoken": "Kubernetes",
+    "written": "Kubernetes"
+   }
+  ],
+  "expected": "Kubernetes is down"
+ },
+ {
+  "name": "Zubernetes is down",
+  "rule": "correct_words",
+  "text": "Zubernetes is down",
+  "entries": [
+   {
+    "spoken": "Kubernetes",
+    "written": "Kubernetes"
+   }
+  ],
+  "expected": "Zubernetes is down"
+ },
+ {
+  "name": "a window that spells the key exactly matches",
+  "rule": "correct_words",
+  "text": "kuber netes is down",
+  "entries": [
+   {
+    "spoken": "Kubernetes",
+    "written": "Kubernetes"
+   }
+  ],
+  "expected": "Kubernetes is down"
+ },
+ {
+  "name": "a two-word near miss is not the one-word entry",
+  "rule": "correct_words",
+  "text": "kube rnetis is down",
+  "entries": [
+   {
+    "spoken": "Kubernetes",
+    "written": "Kubernetes"
+   }
+  ],
+  "expected": "kube rnetis is down"
+ },
+ {
+  "name": "VoicePad is good",
+  "rule": "correct_words",
+  "text": "VoicePad is good",
+  "entries": [
+   {
+    "spoken": "voicepad",
+    "written": "voicepad"
+   }
+  ],
+  "expected": "VoicePad is good"
+ },
+ {
+  "name": "Kubernetes is big",
+  "rule": "correct_words",
+  "text": "Kubernetes is big",
+  "entries": [
+   {
+    "spoken": "kubernetes",
+    "written": "kubernetes"
+   }
+  ],
+  "expected": "Kubernetes is big"
+ },
+ {
+  "name": "voice pad is good",
+  "rule": "correct_words",
+  "text": "voice pad is good",
+  "entries": [
+   {
+    "spoken": "voice pad",
+    "written": "voicepad"
+   }
+  ],
+  "expected": "voicepad is good"
+ },
+ {
+  "name": "voice pad is good",
+  "rule": "correct_words",
+  "text": "voice pad is good",
+  "entries": [
+   {
+    "spoken": "voice pad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": "VoicePad is good"
+ },
+ {
+  "name": "Kubernetes's docs",
+  "rule": "correct_words",
+  "text": "Kubernetes's docs",
+  "entries": [
+   {
+    "spoken": "Kubernetes",
+    "written": "Kubernetes"
+   }
+  ],
+  "expected": "Kubernetes's docs"
+ },
+ {
+  "name": "Kubernetis’s docs",
+  "rule": "correct_words",
+  "text": "Kubernetis’s docs",
+  "entries": [
+   {
+    "spoken": "Kubernetes",
+    "written": "Kubernetes"
+   }
+  ],
+  "expected": "Kubernetes’s docs"
+ },
+ {
+  "name": "voice, pad",
+  "rule": "correct_words",
+  "text": "voice, pad",
+  "entries": [
+   {
+    "spoken": "VoicePad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": "voice, pad"
+ },
+ {
+  "name": "voice\tpad",
+  "rule": "correct_words",
+  "text": "voice\tpad",
+  "entries": [
+   {
+    "spoken": "VoicePad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": "voice\tpad"
+ },
+ {
+  "name": "claude code is here",
+  "rule": "correct_words",
+  "text": "claude code is here",
+  "entries": [
+   {
+    "spoken": "Claude",
+    "written": "Claude"
+   },
+   {
+    "spoken": "Claude Code",
+    "written": "Claude Code"
+   }
+  ],
+  "expected": "Claude Code is here"
+ },
+ {
+  "name": "claude code is here",
+  "rule": "correct_words",
+  "text": "claude code is here",
+  "entries": [
+   {
+    "spoken": "Claude Code",
+    "written": "Claude Code"
+   },
+   {
+    "spoken": "Claude",
+    "written": "Claude"
+   }
+  ],
+  "expected": "Claude Code is here"
+ },
+ {
+  "name": "claude is here",
+  "rule": "correct_words",
+  "text": "claude is here",
+  "entries": [
+   {
+    "spoken": "Claude Code",
+    "written": "Claude Code"
+   },
+   {
+    "spoken": "Claude",
+    "written": "Claude"
+   }
+  ],
+  "expected": "Claude is here"
+ },
+ {
+  "name": "voice pad app",
+  "rule": "correct_words",
+  "text": "voice pad app",
+  "entries": [
+   {
+    "spoken": "voice",
+    "written": "voice"
+   },
+   {
+    "spoken": "voice pad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": "VoicePad app"
+ },
+ {
+  "name": "new york times story",
+  "rule": "correct_words",
+  "text": "new york times story",
+  "entries": [
+   {
+    "spoken": "New York",
+    "written": "New York"
+   },
+   {
+    "spoken": "New York Times",
+    "written": "New York Times"
+   }
+  ],
+  "expected": "New York Times story"
+ },
+ {
+  "name": "new york story",
+  "rule": "correct_words",
+  "text": "new york story",
+  "entries": [
+   {
+    "spoken": "New York",
+    "written": "New York"
+   },
+   {
+    "spoken": "New York Times",
+    "written": "New York Times"
+   }
+  ],
+  "expected": "New York story"
+ },
+ {
+  "name": "united states of america",
+  "rule": "correct_words",
+  "text": "united states of america",
+  "entries": [
+   {
+    "spoken": "united states of america",
+    "written": "united states of america"
+   }
+  ],
+  "expected": "united states of america"
+ },
+ {
+  "name": "United states of America",
+  "rule": "correct_words",
+  "text": "United states of America",
+  "entries": [
+   {
+    "spoken": "United States of America",
+    "written": "United States of America"
+   }
+  ],
+  "expected": "United States of America"
+ },
+ {
+  "name": "the App and Apple and application",
+  "rule": "correct_words",
+  "text": "the App and Apple and application",
+  "entries": [
+   {
+    "spoken": "Apple",
+    "written": "Apple"
+   }
+  ],
+  "expected": "the App and Apple and application"
+ },
+ {
+  "name": "Apples are here",
+  "rule": "correct_words",
+  "text": "Apples are here",
+  "entries": [
+   {
+    "spoken": "Apple",
+    "written": "Apple"
+   }
+  ],
+  "expected": "Apples are here"
+ },
+ {
+  "name": "the rtx 5090 card",
+  "rule": "correct_words",
+  "text": "the rtx 5090 card",
+  "entries": [
+   {
+    "spoken": "RTX 5090",
+    "written": "RTX 5090"
+   }
+  ],
+  "expected": "the RTX 5090 card"
+ },
+ {
+  "name": "gpt4 is out",
+  "rule": "correct_words",
+  "text": "gpt4 is out",
+  "entries": [
+   {
+    "spoken": "GPT-4",
+    "written": "GPT-4"
+   }
+  ],
+  "expected": "GPT-4 is out"
+ },
+ {
+  "name": "北京 is big",
+  "rule": "correct_words",
+  "text": "北京 is big",
+  "entries": [
+   {
+    "spoken": "北京",
+    "written": "Beijing"
+   }
+  ],
+  "expected": "Beijing is big"
+ },
+ {
+  "name": "我爱北京",
+  "rule": "correct_words",
+  "text": "我爱北京",
+  "entries": [
+   {
+    "spoken": "北京",
+    "written": "Beijing"
+   }
+  ],
+  "expected": "我爱北京"
+ },
+ {
+  "name": "café au lait",
+  "rule": "correct_words",
+  "text": "café au lait",
+  "entries": [
+   {
+    "spoken": "Café",
+    "written": "Café"
+   }
+  ],
+  "expected": "Café au lait"
+ },
+ {
+  "name": "cafe au lait",
+  "rule": "correct_words",
+  "text": "cafe au lait",
+  "entries": [
+   {
+    "spoken": "Café",
+    "written": "Café"
+   }
+  ],
+  "expected": "cafe au lait"
+ },
+ {
+  "name": "hello",
+  "rule": "correct_words",
+  "text": "hello",
+  "entries": [],
+  "expected": "hello"
+ },
+ {
+  "name": "hello",
+  "rule": "correct_words",
+  "text": "hello",
+  "entries": [
+   {
+    "spoken": "",
+    "written": ""
+   }
+  ],
+  "expected": "hello"
+ },
+ {
+  "name": "hello",
+  "rule": "correct_words",
+  "text": "hello",
+  "entries": [
+   {
+    "spoken": "   ",
+    "written": "   "
+   }
+  ],
+  "expected": "hello"
+ },
+ {
+  "name": "",
+  "rule": "correct_words",
+  "text": "",
+  "entries": [
+   {
+    "spoken": "voice pad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": ""
+ },
+ {
+  "name": "...",
+  "rule": "correct_words",
+  "text": "...",
+  "entries": [
+   {
+    "spoken": "voice pad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": "..."
+ },
+ {
+  "name": "voice pad!",
+  "rule": "correct_words",
+  "text": "voice pad!",
+  "entries": [
+   {
+    "spoken": "VoicePad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": "VoicePad!"
+ },
+ {
+  "name": "voice pad voice pad",
+  "rule": "correct_words",
+  "text": "voice pad voice pad",
+  "entries": [
+   {
+    "spoken": "VoicePad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": "VoicePad VoicePad"
+ },
+ {
+  "name": "I love voice pad",
+  "rule": "correct_words",
+  "text": "I love voice pad",
+  "entries": [
+   {
+    "spoken": "VoicePad",
+    "written": "VoicePad"
+   }
+  ],
+  "expected": "I love VoicePad"
+ },
+ {
+  "name": "new  york is big",
+  "rule": "correct_words",
+  "text": "new  york is big",
+  "entries": [
+   {
+    "spoken": "new  york",
+    "written": "New York"
+   }
+  ],
+  "expected": "New York is big"
+ },
+ {
+  "name": "a word typed in",
+  "rule": "new_words",
+  "before": "hello world",
+  "after": "hello brave world",
+  "known": [],
+  "expected": [
+   "brave"
+  ]
+ },
+ {
+  "name": "possessive and plural fold together",
+  "rule": "new_words",
+  "before": "Kubernetes's docs",
+  "after": "Kubernetes docs",
+  "known": [],
+  "expected": []
+ },
+ {
+  "name": "possessive 's is dropped",
+  "rule": "new_words",
+  "before": "",
+  "after": "Kubernetes's docs",
+  "known": [],
+  "expected": [
+   "Kubernetes",
+   "docs"
+  ]
+ },
+ {
+  "name": "known words are left out",
+  "rule": "new_words",
+  "before": "",
+  "after": "iPhone is here",
+  "known": [
+   "iPhone"
+  ],
+  "expected": [
+   "is",
+   "here"
+  ]
+ },
+ {
+  "name": "plain numbers do not count",
+  "rule": "new_words",
+  "before": "",
+  "after": "3 45 items",
+  "known": [],
+  "expected": [
+   "items"
+  ]
+ },
+ {
+  "name": "case matters",
+  "rule": "new_words",
+  "before": "iphone",
+  "after": "iPhone",
+  "known": [],
+  "expected": [
+   "iPhone"
+  ]
+ },
+ {
+  "name": "each word once",
+  "rule": "new_words",
+  "before": "",
+  "after": "apple apple",
+  "known": [],
+  "expected": [
+   "apple"
+  ]
+ },
+ {
+  "name": "punctuation is not part of a word",
+  "rule": "new_words",
+  "before": "",
+  "after": "the voice, pad.",
+  "known": [],
+  "expected": [
+   "the",
+   "voice",
+   "pad"
+  ]
+ }
+]

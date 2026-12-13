@@ -1,0 +1,1322 @@
+[
+ {
+  "name": "1 s of silence: exactly",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 10000,
+   "recorded_up_to": 10000,
+   "last_voice_end": 9000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 1.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": true
+ },
+ {
+  "name": "1 s of silence: one sample under",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 9999,
+   "recorded_up_to": 9999,
+   "last_voice_end": 9000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 1.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "3 s of silence: exactly",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 103000,
+   "recorded_up_to": 103000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": true
+ },
+ {
+  "name": "3 s of silence: one sample under",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 102999,
+   "recorded_up_to": 102999,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "30 s of silence: exactly",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 130000,
+   "recorded_up_to": 130000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 30.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": true
+ },
+ {
+  "name": "30 s of silence: one sample under",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 129999,
+   "recorded_up_to": 129999,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 30.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "custom 0 means never",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 200000,
+   "recorded_up_to": 200000,
+   "last_voice_end": 0,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 0.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "custom wins over the rule",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 104000,
+   "recorded_up_to": 104000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 5.0,
+  "expected": false
+ },
+ {
+  "name": "custom 5 s: exactly",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 105000,
+   "recorded_up_to": 105000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 5.0,
+  "expected": true
+ },
+ {
+  "name": "nothing said yet",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 200000,
+   "recorded_up_to": 200000,
+   "last_voice_end": 0,
+   "has_voice": false,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "still talking",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 200000,
+   "recorded_up_to": 200000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": true,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "every 5 min: a 0.6 s pause is not enough",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 300000,
+   "recorded_up_to": 300000,
+   "last_voice_end": 299400,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Every",
+  "seconds": 0.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "every 5 min: a 0.7 s pause is",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 300300,
+   "recorded_up_to": 300300,
+   "last_voice_end": 299600,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Every",
+  "seconds": 0.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": true
+ },
+ {
+  "name": "every 5 min: not yet at the interval",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 299000,
+   "recorded_up_to": 299000,
+   "last_voice_end": 290000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Every",
+  "seconds": 0.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "every 5 min: the 60 s grace, still talking",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 360000,
+   "recorded_up_to": 360000,
+   "last_voice_end": 355000,
+   "has_voice": true,
+   "speaking": true,
+   "rate": 1000
+  },
+  "split_rule": "Every",
+  "seconds": 0.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": true
+ },
+ {
+  "name": "every 5 min: one second before the grace",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 359000,
+   "recorded_up_to": 359000,
+   "last_voice_end": 355000,
+   "has_voice": true,
+   "speaking": true,
+   "rate": 1000
+  },
+  "split_rule": "Every",
+  "seconds": 0.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "off",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 600000,
+   "recorded_up_to": 600000,
+   "last_voice_end": 0,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Off",
+  "seconds": 0.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "every or silence: the silence answers",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 103000,
+   "recorded_up_to": 103000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "EveryOrSilence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": true
+ },
+ {
+  "name": "every or silence: neither",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 100000,
+   "recorded_up_to": 100000,
+   "last_voice_end": 99900,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "EveryOrSilence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "PR #136: the detector is 6 s behind, so a 4 s pause is not known to be one",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 94000,
+   "recorded_up_to": 100000,
+   "last_voice_end": 90000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "PR #136: the same numbers decided from 'recorded' would split",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 100000,
+   "recorded_up_to": 100000,
+   "last_voice_end": 93500,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": true
+ },
+ {
+  "name": "PR #136: one tick of lag is allowed",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 94000,
+   "recorded_up_to": 95200,
+   "last_voice_end": 90000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": true
+ },
+ {
+  "name": "PR #136: a tick and a bit is not",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 94000,
+   "recorded_up_to": 95300,
+   "last_voice_end": 90000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "rate 0 cannot decide",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 200000,
+   "recorded_up_to": 200000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "negative rate cannot decide",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 200000,
+   "recorded_up_to": 200000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": -1
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "last voice after what was heard",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 94000,
+   "recorded_up_to": 94000,
+   "last_voice_end": 95000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "no pause at all",
+  "rule": "should_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 100000,
+   "recorded_up_to": 100000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": false
+ },
+ {
+  "name": "3 s rule: 1 s left",
+  "rule": "seconds_until_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 100000,
+   "recorded_up_to": 100000,
+   "last_voice_end": 98000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": 1.0
+ },
+ {
+  "name": "3 s rule: due",
+  "rule": "seconds_until_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 103000,
+   "recorded_up_to": 103000,
+   "last_voice_end": 100000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": 0.0
+ },
+ {
+  "name": "3 s rule: still talking",
+  "rule": "seconds_until_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 100000,
+   "recorded_up_to": 100000,
+   "last_voice_end": 98000,
+   "has_voice": true,
+   "speaking": true,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": null
+ },
+ {
+  "name": "3 s rule: nothing said yet",
+  "rule": "seconds_until_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 100000,
+   "recorded_up_to": 100000,
+   "last_voice_end": 0,
+   "has_voice": false,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": null
+ },
+ {
+  "name": "off has no countdown",
+  "rule": "seconds_until_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 100000,
+   "recorded_up_to": 100000,
+   "last_voice_end": 98000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Off",
+  "seconds": 0.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": null
+ },
+ {
+  "name": "every 5 min: 4 minutes left",
+  "rule": "seconds_until_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 60000,
+   "recorded_up_to": 60000,
+   "last_voice_end": 59000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Every",
+  "seconds": 0.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": 240.0
+ },
+ {
+  "name": "every 5 min: waiting for a pause",
+  "rule": "seconds_until_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 300000,
+   "recorded_up_to": 300000,
+   "last_voice_end": 299400,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Every",
+  "seconds": 0.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": 0.1
+ },
+ {
+  "name": "the detector is behind, so nothing is counting down",
+  "rule": "seconds_until_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 94000,
+   "recorded_up_to": 100000,
+   "last_voice_end": 90000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 0.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": null
+ },
+ {
+  "name": "every or silence: the nearer one",
+  "rule": "seconds_until_split",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 270000,
+   "recorded_up_to": 270000,
+   "last_voice_end": 268000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "split_rule": "EveryOrSilence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": 1.0
+ },
+ {
+  "name": "19 s is not backlog",
+  "rule": "behind_seconds",
+  "recorded_up_to": 119000,
+  "oldest_waiting_end": 100000,
+  "rate": 1000,
+  "notice_seconds": 20,
+  "expected": 0
+ },
+ {
+  "name": "20 s is",
+  "rule": "behind_seconds",
+  "recorded_up_to": 120000,
+  "oldest_waiting_end": 100000,
+  "rate": 1000,
+  "notice_seconds": 20,
+  "expected": 20
+ },
+ {
+  "name": "21 s is 21",
+  "rule": "behind_seconds",
+  "recorded_up_to": 121000,
+  "oldest_waiting_end": 100000,
+  "rate": 1000,
+  "notice_seconds": 20,
+  "expected": 21
+ },
+ {
+  "name": "nothing waiting",
+  "rule": "behind_seconds",
+  "recorded_up_to": 200000,
+  "oldest_waiting_end": null,
+  "rate": 1000,
+  "notice_seconds": 20,
+  "expected": 0
+ },
+ {
+  "name": "a stalled call keeps counting",
+  "rule": "behind_seconds",
+  "recorded_up_to": 150000,
+  "oldest_waiting_end": 110000,
+  "rate": 1000,
+  "notice_seconds": 20,
+  "expected": 40
+ },
+ {
+  "name": "rate 0 cannot decide",
+  "rule": "behind_seconds",
+  "recorded_up_to": 150000,
+  "oldest_waiting_end": 100000,
+  "rate": 0,
+  "notice_seconds": 20,
+  "expected": 0
+ },
+ {
+  "name": "an end after the recorder",
+  "rule": "behind_seconds",
+  "recorded_up_to": 100000,
+  "oldest_waiting_end": 101000,
+  "rate": 1000,
+  "notice_seconds": 20,
+  "expected": 0
+ },
+ {
+  "name": "the oldest wins",
+  "rule": "oldest_waiting",
+  "in_flight_end": 100,
+  "pending_ends": [
+   90,
+   95
+  ],
+  "expected": 90
+ },
+ {
+  "name": "in flight only",
+  "rule": "oldest_waiting",
+  "in_flight_end": 80,
+  "pending_ends": [],
+  "expected": 80
+ },
+ {
+  "name": "nothing waiting",
+  "rule": "oldest_waiting",
+  "in_flight_end": null,
+  "pending_ends": [],
+  "expected": null
+ },
+ {
+  "name": "a stalled call older than every head",
+  "rule": "oldest_waiting",
+  "in_flight_end": 50,
+  "pending_ends": [
+   90,
+   95
+  ],
+  "expected": 50
+ },
+ {
+  "name": "ten quiet minutes are settled",
+  "rule": "settled_up_to",
+  "committed_up_to": 100000,
+  "detected_up_to": 700000,
+  "idle": true,
+  "rate": 1000,
+  "expected": 698000
+ },
+ {
+  "name": "not idle keeps what was committed",
+  "rule": "settled_up_to",
+  "committed_up_to": 100000,
+  "detected_up_to": 700000,
+  "idle": false,
+  "rate": 1000,
+  "expected": 100000
+ },
+ {
+  "name": "the onset is not settled",
+  "rule": "settled_up_to",
+  "committed_up_to": 100000,
+  "detected_up_to": 101000,
+  "idle": true,
+  "rate": 1000,
+  "expected": 100000
+ },
+ {
+  "name": "rate 0 cannot decide",
+  "rule": "settled_up_to",
+  "committed_up_to": 100000,
+  "detected_up_to": 700000,
+  "idle": true,
+  "rate": 0,
+  "expected": 100000
+ },
+ {
+  "name": "splitting off",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": false,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Off",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "Nothing"
+ },
+ {
+  "name": "still talking, a pass exists",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": true,
+   "rate": 1000
+  },
+  "has_pass": true,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "StopAndRestart",
+  "heard_up_to": 10000,
+  "pass_running": true,
+  "pass_finished": false,
+  "pass_stoppable": false,
+  "took_ms": 3000
+ },
+ {
+  "name": "still talking, no pass",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": true,
+   "rate": 1000
+  },
+  "has_pass": false,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "Nothing"
+ },
+ {
+  "name": "nothing said yet",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 0,
+   "has_voice": false,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": false,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "Nothing"
+ },
+ {
+  "name": "a finished pass for this pause",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": true,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "Take",
+  "heard_up_to": 18000,
+  "pass_running": false,
+  "pass_finished": true,
+  "pass_stoppable": false,
+  "took_ms": 3000
+ },
+ {
+  "name": "a running pass for this pause",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": true,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "KeepRunning",
+  "heard_up_to": 18000,
+  "pass_running": true,
+  "pass_finished": false,
+  "pass_stoppable": false,
+  "took_ms": 3000
+ },
+ {
+  "name": "a pass for an older pause",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": true,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "StopAndRestart",
+  "heard_up_to": 15000,
+  "pass_running": false,
+  "pass_finished": true,
+  "pass_stoppable": false,
+  "took_ms": 3000
+ },
+ {
+  "name": "the model is busy, no pass",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": false,
+  "model_busy": true,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "WaitForModel"
+ },
+ {
+  "name": "the model is busy, a call that cannot be stopped",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": true,
+  "model_busy": true,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "LetItFinish",
+  "heard_up_to": 15000,
+  "pass_running": true,
+  "pass_finished": false,
+  "pass_stoppable": false,
+  "took_ms": 3000
+ },
+ {
+  "name": "the model is busy, a call that can be stopped",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": true,
+  "model_busy": true,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "KeepRunning",
+  "heard_up_to": 15000,
+  "pass_running": true,
+  "pass_finished": false,
+  "pass_stoppable": true,
+  "took_ms": 3000
+ },
+ {
+  "name": "too short a note",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 1500,
+   "recorded_up_to": 1500,
+   "last_voice_end": 1000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": false,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "Nothing"
+ },
+ {
+  "name": "too long a note",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 25000,
+   "recorded_up_to": 25000,
+   "last_voice_end": 20000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": false,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "Nothing"
+ },
+ {
+  "name": "a pass would miss the wait",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": false,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 1.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "Nothing"
+ },
+ {
+  "name": "speed unknown",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": false,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 0.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "Nothing"
+ },
+ {
+  "name": "start early",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 20000,
+   "recorded_up_to": 20000,
+   "last_voice_end": 18000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": false,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "StartEarly"
+ },
+ {
+  "name": "a pass taken under the limit, finished over it",
+  "rule": "plan_pass",
+  "view": {
+   "note_start": 0,
+   "detected_up_to": 25000,
+   "recorded_up_to": 25000,
+   "last_voice_end": 24000,
+   "has_voice": true,
+   "speaking": false,
+   "rate": 1000
+  },
+  "has_pass": true,
+  "model_busy": false,
+  "limits": {
+   "max_seconds": 20.0,
+   "wait_budget_ms": 10000,
+   "audio_seconds_per_wall_second": 5.0
+  },
+  "split_rule": "Silence",
+  "seconds": 3.0,
+  "minutes": 5.0,
+  "pause_seconds": 0.7,
+  "grace_seconds": 60.0,
+  "custom_seconds": 0.0,
+  "expected": "Take",
+  "heard_up_to": 24000,
+  "pass_running": false,
+  "pass_finished": true,
+  "pass_stoppable": false,
+  "took_ms": 3000
+ }
+]

@@ -1,0 +1,527 @@
+[
+ {
+  "name": ".",
+  "rule": "is_substantive",
+  "text": ".",
+  "expected": false
+ },
+ {
+  "name": "。",
+  "rule": "is_substantive",
+  "text": "。",
+  "expected": false
+ },
+ {
+  "name": "。 。 。",
+  "rule": "is_substantive",
+  "text": "。 。 。",
+  "expected": false
+ },
+ {
+  "name": "...",
+  "rule": "is_substantive",
+  "text": "...",
+  "expected": false
+ },
+ {
+  "name": "empty",
+  "rule": "is_substantive",
+  "text": "",
+  "expected": false
+ },
+ {
+  "name": "  \n ",
+  "rule": "is_substantive",
+  "text": "  \n ",
+  "expected": false
+ },
+ {
+  "name": "-",
+  "rule": "is_substantive",
+  "text": "-",
+  "expected": false
+ },
+ {
+  "name": "Yeah.",
+  "rule": "is_substantive",
+  "text": "Yeah.",
+  "expected": false
+ },
+ {
+  "name": "Thank you.",
+  "rule": "is_substantive",
+  "text": "Thank you.",
+  "expected": false
+ },
+ {
+  "name": "thank you",
+  "rule": "is_substantive",
+  "text": "thank you",
+  "expected": false
+ },
+ {
+  "name": "Thank you. Yeah.",
+  "rule": "is_substantive",
+  "text": "Thank you. Yeah.",
+  "expected": false
+ },
+ {
+  "name": "Yeah. Yeah.",
+  "rule": "is_substantive",
+  "text": "Yeah. Yeah.",
+  "expected": false
+ },
+ {
+  "name": "Mm-hmm.",
+  "rule": "is_substantive",
+  "text": "Mm-hmm.",
+  "expected": false
+ },
+ {
+  "name": "Mm.",
+  "rule": "is_substantive",
+  "text": "Mm.",
+  "expected": false
+ },
+ {
+  "name": "Mhm",
+  "rule": "is_substantive",
+  "text": "Mhm",
+  "expected": false
+ },
+ {
+  "name": "Huh.",
+  "rule": "is_substantive",
+  "text": "Huh.",
+  "expected": false
+ },
+ {
+  "name": "Uh-huh.",
+  "rule": "is_substantive",
+  "text": "Uh-huh.",
+  "expected": false
+ },
+ {
+  "name": "Okay,",
+  "rule": "is_substantive",
+  "text": "Okay,",
+  "expected": false
+ },
+ {
+  "name": "OK.",
+  "rule": "is_substantive",
+  "text": "OK.",
+  "expected": false
+ },
+ {
+  "name": "Oh.",
+  "rule": "is_substantive",
+  "text": "Oh.",
+  "expected": false
+ },
+ {
+  "name": "Hmm.",
+  "rule": "is_substantive",
+  "text": "Hmm.",
+  "expected": false
+ },
+ {
+  "name": "Um, um.",
+  "rule": "is_substantive",
+  "text": "Um, um.",
+  "expected": false
+ },
+ {
+  "name": "your.",
+  "rule": "is_substantive",
+  "text": "your.",
+  "expected": false
+ },
+ {
+  "name": "Thanks!",
+  "rule": "is_substantive",
+  "text": "Thanks!",
+  "expected": false
+ },
+ {
+  "name": "bye",
+  "rule": "is_substantive",
+  "text": "bye",
+  "expected": false
+ },
+ {
+  "name": "你好。",
+  "rule": "is_substantive",
+  "text": "你好。",
+  "expected": true
+ },
+ {
+  "name": "这是一个测试。",
+  "rule": "is_substantive",
+  "text": "这是一个测试。",
+  "expected": true
+ },
+ {
+  "name": "This is a test.",
+  "rule": "is_substantive",
+  "text": "This is a test.",
+  "expected": true
+ },
+ {
+  "name": "I wanna know.",
+  "rule": "is_substantive",
+  "text": "I wanna know.",
+  "expected": true
+ },
+ {
+  "name": "Thank you. I'll be there at six.",
+  "rule": "is_substantive",
+  "text": "Thank you. I'll be there at six.",
+  "expected": true
+ },
+ {
+  "name": "okay then",
+  "rule": "is_substantive",
+  "text": "okay then",
+  "expected": true
+ },
+ {
+  "name": "Well",
+  "rule": "is_substantive",
+  "text": "Well",
+  "expected": true
+ },
+ {
+  "name": "Hello.",
+  "rule": "is_substantive",
+  "text": "Hello.",
+  "expected": true
+ },
+ {
+  "name": "No.",
+  "rule": "is_substantive",
+  "text": "No.",
+  "expected": false
+ },
+ {
+  "name": "Hi.",
+  "rule": "is_substantive",
+  "text": "Hi.",
+  "expected": false
+ },
+ {
+  "name": "a",
+  "rule": "is_substantive",
+  "text": "a",
+  "expected": false
+ },
+ {
+  "name": "I",
+  "rule": "is_substantive",
+  "text": "I",
+  "expected": false
+ },
+ {
+  "name": "Go.",
+  "rule": "is_substantive",
+  "text": "Go.",
+  "expected": false
+ },
+ {
+  "name": "ok",
+  "rule": "is_substantive",
+  "text": "ok",
+  "expected": false
+ },
+ {
+  "name": "はい",
+  "rule": "is_substantive",
+  "text": "はい",
+  "expected": false
+ },
+ {
+  "name": "うん",
+  "rule": "is_substantive",
+  "text": "うん",
+  "expected": false
+ },
+ {
+  "name": "네",
+  "rule": "is_substantive",
+  "text": "네",
+  "expected": false
+ },
+ {
+  "name": "啊",
+  "rule": "is_substantive",
+  "text": "啊",
+  "expected": false
+ },
+ {
+  "name": ".",
+  "rule": "is_only_fillers",
+  "text": ".",
+  "expected": true
+ },
+ {
+  "name": "。 。 。",
+  "rule": "is_only_fillers",
+  "text": "。 。 。",
+  "expected": true
+ },
+ {
+  "name": "...",
+  "rule": "is_only_fillers",
+  "text": "...",
+  "expected": true
+ },
+ {
+  "name": "-",
+  "rule": "is_only_fillers",
+  "text": "-",
+  "expected": true
+ },
+ {
+  "name": "",
+  "rule": "is_only_fillers",
+  "text": "",
+  "expected": true
+ },
+ {
+  "name": "  \n ",
+  "rule": "is_only_fillers",
+  "text": "  \n ",
+  "expected": true
+ },
+ {
+  "name": "Thank you.",
+  "rule": "is_only_fillers",
+  "text": "Thank you.",
+  "expected": true
+ },
+ {
+  "name": "thank you. yeah.",
+  "rule": "is_only_fillers",
+  "text": "thank you. yeah.",
+  "expected": true
+ },
+ {
+  "name": "Yeah. Yeah.",
+  "rule": "is_only_fillers",
+  "text": "Yeah. Yeah.",
+  "expected": true
+ },
+ {
+  "name": "Mm-hmm, okay.",
+  "rule": "is_only_fillers",
+  "text": "Mm-hmm, okay.",
+  "expected": true
+ },
+ {
+  "name": "Thank you. Yeah.",
+  "rule": "is_only_fillers",
+  "text": "Thank you. Yeah.",
+  "expected": true
+ },
+ {
+  "name": "Ok.",
+  "rule": "is_only_fillers",
+  "text": "Ok.",
+  "expected": true
+ },
+ {
+  "name": "oh",
+  "rule": "is_only_fillers",
+  "text": "oh",
+  "expected": true
+ },
+ {
+  "name": "two hums with no punctuation are one unknown piece",
+  "rule": "is_only_fillers",
+  "text": "hmm hmm",
+  "expected": false
+ },
+ {
+  "name": "No.",
+  "rule": "is_only_fillers",
+  "text": "No.",
+  "expected": false
+ },
+ {
+  "name": "Hi.",
+  "rule": "is_only_fillers",
+  "text": "Hi.",
+  "expected": false
+ },
+ {
+  "name": "Yeah, let's do that.",
+  "rule": "is_only_fillers",
+  "text": "Yeah, let's do that.",
+  "expected": false
+ },
+ {
+  "name": "Thank you for the notes.",
+  "rule": "is_only_fillers",
+  "text": "Thank you for the notes.",
+  "expected": false
+ },
+ {
+  "name": "Okay. Send it to Tim.",
+  "rule": "is_only_fillers",
+  "text": "Okay. Send it to Tim.",
+  "expected": false
+ },
+ {
+  "name": "你好",
+  "rule": "is_only_fillers",
+  "text": "你好",
+  "expected": false
+ },
+ {
+  "name": "Well",
+  "rule": "is_only_fillers",
+  "text": "Well",
+  "expected": false
+ },
+ {
+  "name": "a",
+  "rule": "is_only_fillers",
+  "text": "a",
+  "expected": false
+ },
+ {
+  "name": "你好。",
+  "rule": "is_only_fillers",
+  "text": "你好。",
+  "expected": false
+ },
+ {
+  "name": "这是一个测试。",
+  "rule": "is_only_fillers",
+  "text": "这是一个测试。",
+  "expected": false
+ },
+ {
+  "name": "Hi.",
+  "rule": "is_speech_segment",
+  "text": "Hi.",
+  "expected": true
+ },
+ {
+  "name": "No.",
+  "rule": "is_speech_segment",
+  "text": "No.",
+  "expected": true
+ },
+ {
+  "name": "Go.",
+  "rule": "is_speech_segment",
+  "text": "Go.",
+  "expected": true
+ },
+ {
+  "name": "I",
+  "rule": "is_speech_segment",
+  "text": "I",
+  "expected": true
+ },
+ {
+  "name": "Hello.",
+  "rule": "is_speech_segment",
+  "text": "Hello.",
+  "expected": true
+ },
+ {
+  "name": "Thank you. Yeah.",
+  "rule": "is_speech_segment",
+  "text": "Thank you. Yeah.",
+  "expected": true
+ },
+ {
+  "name": "Mm-hmm.",
+  "rule": "is_speech_segment",
+  "text": "Mm-hmm.",
+  "expected": false
+ },
+ {
+  "name": "Yeah.",
+  "rule": "is_speech_segment",
+  "text": "Yeah.",
+  "expected": false
+ },
+ {
+  "name": "Thank you.",
+  "rule": "is_speech_segment",
+  "text": "Thank you.",
+  "expected": false
+ },
+ {
+  "name": "Okay,",
+  "rule": "is_speech_segment",
+  "text": "Okay,",
+  "expected": false
+ },
+ {
+  "name": "oh.",
+  "rule": "is_speech_segment",
+  "text": "oh.",
+  "expected": false
+ },
+ {
+  "name": ".",
+  "rule": "is_speech_segment",
+  "text": ".",
+  "expected": false
+ },
+ {
+  "name": "",
+  "rule": "is_speech_segment",
+  "text": "",
+  "expected": false
+ },
+ {
+  "name": "  ",
+  "rule": "is_speech_segment",
+  "text": "  ",
+  "expected": false
+ },
+ {
+  "name": "。",
+  "rule": "is_speech_segment",
+  "text": "。",
+  "expected": false
+ },
+ {
+  "name": "the filler list itself",
+  "rule": "fillers",
+  "expected": [
+   "ah",
+   "bye",
+   "hm",
+   "hmm",
+   "huh",
+   "mhm",
+   "mm",
+   "mm hmm",
+   "mm-hmm",
+   "oh",
+   "ok",
+   "okay",
+   "thank you",
+   "thanks",
+   "uh",
+   "uh huh",
+   "uh-huh",
+   "um",
+   "yeah",
+   "yes",
+   "you",
+   "your",
+   "呃",
+   "哎",
+   "哦",
+   "啊",
+   "嗯"
+  ]
+ }
+]

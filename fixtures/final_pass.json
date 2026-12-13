@@ -1,0 +1,453 @@
+[
+ {
+  "name": "2.0 s, 10 live words",
+  "rule": "final_skip",
+  "seconds": 2.0,
+  "live_words": 10,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": null
+ },
+ {
+  "name": "1.999 s, 10 live words",
+  "rule": "final_skip",
+  "seconds": 1.999,
+  "live_words": 10,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "KeptTooShort"
+ },
+ {
+  "name": "20.0 s, 10 live words",
+  "rule": "final_skip",
+  "seconds": 20.0,
+  "live_words": 10,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": null
+ },
+ {
+  "name": "20.1 s, 10 live words",
+  "rule": "final_skip",
+  "seconds": 20.1,
+  "live_words": 10,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "KeptLongNote"
+ },
+ {
+  "name": "0.5 s, 0 live words",
+  "rule": "final_skip",
+  "seconds": 0.5,
+  "live_words": 0,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "KeptNothingHeardLive"
+ },
+ {
+  "name": "300.0 s, 10 live words",
+  "rule": "final_skip",
+  "seconds": 300.0,
+  "live_words": 10,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 300.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": null
+ },
+ {
+  "name": "300.0 s, 10 live words",
+  "rule": "final_skip",
+  "seconds": 300.0,
+  "live_words": 10,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "KeptLongNote"
+ },
+ {
+  "name": "10 live, 10 final",
+  "rule": "final_problem",
+  "live_words": 10,
+  "final_words": 10,
+  "expected": null
+ },
+ {
+  "name": "10 live, 0 final",
+  "rule": "final_problem",
+  "live_words": 10,
+  "final_words": 0,
+  "expected": "KeptHeardNothing"
+ },
+ {
+  "name": "10 live, 5 final",
+  "rule": "final_problem",
+  "live_words": 10,
+  "final_words": 5,
+  "expected": null
+ },
+ {
+  "name": "10 live, 4 final",
+  "rule": "final_problem",
+  "live_words": 10,
+  "final_words": 4,
+  "expected": "KeptUnderHalf"
+ },
+ {
+  "name": "10 live, 22 final",
+  "rule": "final_problem",
+  "live_words": 10,
+  "final_words": 22,
+  "expected": null
+ },
+ {
+  "name": "10 live, 23 final",
+  "rule": "final_problem",
+  "live_words": 10,
+  "final_words": 23,
+  "expected": "KeptOverTwice"
+ },
+ {
+  "name": "0 live, 0 final",
+  "rule": "final_problem",
+  "live_words": 0,
+  "final_words": 0,
+  "expected": "KeptHeardNothing"
+ },
+ {
+  "name": "Mandarin left out (Android rejects, Apple accepts today)",
+  "rule": "final_lost_language",
+  "live": "你好 世界 再见 大家 world",
+  "final": "world",
+  "min_language_words": 4,
+  "expected": "KeptLostLanguage"
+ },
+ {
+  "name": "English left out",
+  "rule": "final_lost_language",
+  "live": "hello world this is english",
+  "final": "你好世界",
+  "min_language_words": 4,
+  "expected": "KeptLostLanguage"
+ },
+ {
+  "name": "under a quarter but 4 kept of 5 said is not lost",
+  "rule": "final_lost_language",
+  "live": "你好 世界 再见 大家 谢谢",
+  "final": "你好世界",
+  "min_language_words": 4,
+  "expected": null
+ },
+ {
+  "name": "nothing lost",
+  "rule": "final_lost_language",
+  "live": "你好吗",
+  "final": "你好吗",
+  "min_language_words": 4,
+  "expected": null
+ },
+ {
+  "name": "one stray Latin word is not a language",
+  "rule": "final_lost_language",
+  "live": "ok 你好吗",
+  "final": "你好吗",
+  "min_language_words": 4,
+  "expected": null
+ },
+ {
+  "name": "a quarter of the words, same language",
+  "rule": "final_lost_language",
+  "live": "one two three four",
+  "final": "one two three",
+  "min_language_words": 4,
+  "expected": null
+ },
+ {
+  "name": "Japanese kept",
+  "rule": "final_lost_language",
+  "live": "おはよう ございます はい",
+  "final": "おはよう ございます はい",
+  "min_language_words": 4,
+  "expected": null
+ },
+ {
+  "name": "nothing heard live",
+  "rule": "final_verdict",
+  "live": "",
+  "final": "",
+  "live_words": 0,
+  "final_words": 0,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "KeptNothingHeardLive"
+ },
+ {
+  "name": "the final pass heard nothing",
+  "rule": "final_verdict",
+  "live": "a b",
+  "final": "",
+  "live_words": 10,
+  "final_words": 0,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "KeptHeardNothing"
+ },
+ {
+  "name": "under half",
+  "rule": "final_verdict",
+  "live": "a b c",
+  "final": "a",
+  "live_words": 10,
+  "final_words": 3,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "KeptUnderHalf"
+ },
+ {
+  "name": "exactly half is allowed",
+  "rule": "final_verdict",
+  "live": "a b c d e",
+  "final": "a b c d e",
+  "live_words": 10,
+  "final_words": 5,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "Polished"
+ },
+ {
+  "name": "over twice",
+  "rule": "final_verdict",
+  "live": "a b c",
+  "final": "a",
+  "live_words": 10,
+  "final_words": 23,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "KeptOverTwice"
+ },
+ {
+  "name": "a minority language dropped, the count fine",
+  "rule": "final_verdict",
+  "live": "一二三四 word word word word word word word word word word word word word word word word",
+  "final": "word word word word word word word word word word word word word word word word",
+  "live_words": 20,
+  "final_words": 16,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "KeptLostLanguage"
+ },
+ {
+  "name": "mixed kept",
+  "rule": "final_verdict",
+  "live": "你好 world",
+  "final": "你好",
+  "live_words": 3,
+  "final_words": 2,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "Polished"
+ },
+ {
+  "name": "pure Chinese",
+  "rule": "final_verdict",
+  "live": "你好世界",
+  "final": "你好世界",
+  "live_words": 4,
+  "final_words": 4,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "Polished"
+ },
+ {
+  "name": "pure English",
+  "rule": "final_verdict",
+  "live": "one two three four five six",
+  "final": "one two three four five six",
+  "live_words": 6,
+  "final_words": 6,
+  "limits": {
+   "min_seconds": 2.0,
+   "max_seconds": 20.0,
+   "timeout_ms": 10000,
+   "min_language_words": 4
+  },
+  "expected": "Polished"
+ },
+ {
+  "name": "empty",
+  "rule": "word_count",
+  "text": "",
+  "expected": 0
+ },
+ {
+  "name": "hello",
+  "rule": "word_count",
+  "text": "hello",
+  "expected": 1
+ },
+ {
+  "name": "hello world",
+  "rule": "word_count",
+  "text": "hello world",
+  "expected": 2
+ },
+ {
+  "name": "don't stop",
+  "rule": "word_count",
+  "text": "don't stop",
+  "expected": 2
+ },
+ {
+  "name": "e-mail me",
+  "rule": "word_count",
+  "text": "e-mail me",
+  "expected": 2
+ },
+ {
+  "name": "3.5 seconds",
+  "rule": "word_count",
+  "text": "3.5 seconds",
+  "expected": 2
+ },
+ {
+  "name": "你好 world",
+  "rule": "word_count",
+  "text": "你好 world",
+  "expected": 3
+ },
+ {
+  "name": "你好",
+  "rule": "word_count",
+  "text": "你好",
+  "expected": 2
+ },
+ {
+  "name": "これは テスト",
+  "rule": "word_count",
+  "text": "これは テスト",
+  "expected": 6
+ },
+ {
+  "name": "한국어",
+  "rule": "word_count",
+  "text": "한국어",
+  "expected": 3
+ },
+ {
+  "name": "hello 你好 world",
+  "rule": "word_count",
+  "text": "hello 你好 world",
+  "expected": 4
+ },
+ {
+  "name": ".",
+  "rule": "word_count",
+  "text": ".",
+  "expected": 0
+ },
+ {
+  "name": "  \n ",
+  "rule": "word_count",
+  "text": "  \n ",
+  "expected": 0
+ },
+ {
+  "name": "don't",
+  "rule": "word_count",
+  "text": "don't",
+  "expected": 1
+ },
+ {
+  "name": "3",
+  "rule": "word_count",
+  "text": "3",
+  "expected": 1
+ },
+ {
+  "name": "你好 world",
+  "rule": "cjk_word_count",
+  "text": "你好 world",
+  "expected": 2
+ },
+ {
+  "name": "hello",
+  "rule": "cjk_word_count",
+  "text": "hello",
+  "expected": 0
+ },
+ {
+  "name": "これはテスト",
+  "rule": "cjk_word_count",
+  "text": "これはテスト",
+  "expected": 6
+ },
+ {
+  "name": "한국어",
+  "rule": "cjk_word_count",
+  "text": "한국어",
+  "expected": 3
+ },
+ {
+  "name": "hello world",
+  "rule": "cjk_word_count",
+  "text": "hello world",
+  "expected": 0
+ }
+]
