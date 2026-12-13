@@ -13,6 +13,8 @@ What the VoicePad apps share, in two parts:
 - **`android/capability/`**: which speech model suits the languages someone speaks, which to step down to
   when that one is too slow, and whether the recogniser is behind — decisions only, as a third small AAR.
   See its [README](android/capability/README.md).
+- **`android/speech/`**: speaks a reply while it is still being written, one sentence at a time, and stops
+  when it is interrupted. See its [README](android/speech/README.md).
 
 ## Try the Rust rules
 
