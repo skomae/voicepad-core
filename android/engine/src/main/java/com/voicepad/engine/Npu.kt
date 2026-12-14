@@ -46,8 +46,12 @@ object Npu {
      * The code the NPU itself runs. Not an Android library, so it's an asset; the
      * NPU's driver needs it as a readable, executable file. Written every time, so
      * an app update can't leave an old one behind.
+     *
+     * Both [Qwen3Asr.load] and a text model's [LlamaModel.load] take this directory:
+     * one copy serves everything on the NPU. Its path must stay absolute (the backend
+     * builds a `file://` address from it).
      */
-    internal fun unpackKernel(context: Context): File {
+    fun unpackKernel(context: Context): File {
         val dir = File(context.filesDir, "hexagon").apply { mkdirs() }
         val part = File(dir, "$KERNEL.part")
         context.assets.open("hexagon/$KERNEL").use { input -> part.outputStream().use { input.copyTo(it) } }

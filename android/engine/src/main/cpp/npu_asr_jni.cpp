@@ -8,13 +8,12 @@
 #include <dlfcn.h>
 #include <jni.h>
 
-#include <cstdlib>
 #include <exception>
 #include <memory>
 #include <string>
 
 #include "ggml-backend.h"
-#include "ggml-backend-impl.h"
+#include "hexagon_npu.h"
 #include "llama.h"
 #include "mtmd.h"
 #include "mtmd-helper.h"
@@ -52,41 +51,6 @@ std::string to_std(JNIEnv * env, jstring s) {
     return out;
 }
 
-// Never closed: ggml keeps pointers into it once registered.
-void * hexagon_lib(const std::string & native_lib_dir) {
-    static void * lib = nullptr;
-    if (!lib) {
-        lib = dlopen((native_lib_dir + "/libggml-hexagon.so").c_str(), RTLD_NOW | RTLD_LOCAL);
-        if (!lib) __android_log_print(ANDROID_LOG_INFO, kTag, "no Hexagon backend (%s)", dlerror());
-    }
-    return lib;
-}
-
-// Registers the Hexagon backend and returns its device, or null. ggml's own loader
-// skips this library (built with GGML_BACKEND_DL=OFF, it has no ggml_backend_init),
-// which is what we want: it's only ever registered on a phone Npu.kt approved.
-ggml_backend_dev_t register_npu(const std::string & native_lib_dir, const std::string & skel_dir) {
-    if (ggml_backend_dev_t dev = ggml_backend_dev_by_name("HTP0")) return dev;
-    void * lib = hexagon_lib(native_lib_dir);
-    if (!lib) return nullptr;
-
-    // Both are read once, while registering or opening the first session.
-    setenv("GGML_HEXAGON_LIBHTP_DIR", skel_dir.c_str(), 1);
-    // The audio encoder's one REPEAT (its position embeddings) makes the NPU backend
-    // abort, so the CPU does that operation. See hexagon/README.md.
-    setenv("GGML_HEXAGON_OPFILTER", "REPEAT", 1);
-
-    using reg_fn = ggml_backend_reg_t (*)();
-    auto make = reinterpret_cast<reg_fn>(dlsym(lib, "ggml_backend_hexagon_reg"));
-    ggml_backend_reg_t reg = make ? make() : nullptr;
-    if (!reg || reg->api_version != GGML_BACKEND_API_VERSION) {
-        __android_log_print(ANDROID_LOG_WARN, kTag, "the Hexagon backend doesn't match this build");
-        return nullptr;
-    }
-    ggml_backend_register(reg);
-    return ggml_backend_dev_by_name("HTP0");
-}
-
 }  // namespace
 
 extern "C" {
@@ -94,7 +58,7 @@ extern "C" {
 // The NPU's generation (81 for v81), or -1. Opens no session, so it can't abort.
 JNIEXPORT jint JNICALL
 Java_com_voicepad_engine_NpuAsrJni_dspArch(JNIEnv * env, jclass, jstring native_lib_dir) {
-    void * lib = hexagon_lib(to_std(env, native_lib_dir));
+    void * lib = voicepad::hexagon::lib(to_std(env, native_lib_dir));
     if (!lib) return -1;
     auto init = reinterpret_cast<int (*)()>(dlsym(lib, "htpdrv_init"));
     auto arch_of = reinterpret_cast<int (*)(int, int *)>(dlsym(lib, "htpdrv_get_arch"));
@@ -109,7 +73,7 @@ Java_com_voicepad_engine_NpuAsrJni_create(
     JNIEnv * env, jclass, jstring native_lib_dir, jstring skel_dir, jstring text_model, jstring audio_model,
     jint threads) {
     try {
-        ggml_backend_dev_t npu = register_npu(to_std(env, native_lib_dir), to_std(env, skel_dir));
+        ggml_backend_dev_t npu = voicepad::hexagon::register_npu(to_std(env, native_lib_dir), to_std(env, skel_dir));
         if (!npu) return 0;
         auto h = std::make_unique<AsrHandle>();
 
