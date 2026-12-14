@@ -25,6 +25,9 @@ tested on (`Npu.CHIPS`).
 5. Run one NPU job at a time. All calls block, so use a background thread.
 
 An app must include the notices in `assets/licenses/voicepad-engine.txt`; the AAR adds that file to the APK.
+The AAR's manifest also declares `libcdsprpc.so` as an optional native library
+(`<uses-native-library>`); manifest merging carries it into the app, which is what lets the
+NPU probe load the Snapdragon driver on Android 12+. Never strip that declaration.
 
 ## Build it
 

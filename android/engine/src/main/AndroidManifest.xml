@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- The Snapdragon NPU's driver. Declaring it (optional, so other phones still
+             install) is what lets the app's linker namespace dlopen libcdsprpc.so;
+             without it htpdrv_init can't load the driver and the NPU probe fails.
+             Manifest merging carries this into every app that consumes the AAR. -->
+        <uses-native-library android:name="libcdsprpc.so" android:required="false" />
+    </application>
+</manifest>
