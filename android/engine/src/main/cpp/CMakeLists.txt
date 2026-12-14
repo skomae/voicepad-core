@@ -34,7 +34,7 @@ add_compile_options("-ffile-prefix-map=${LLAMA_CPP_DIR}=llama.cpp" "-ffile-prefi
 
 add_subdirectory(${LLAMA_CPP_DIR} build-llama)
 
-add_library(voicepad_engine SHARED llama_jni.cpp npu_asr_jni.cpp)
+add_library(voicepad_engine SHARED llama_jni.cpp npu_asr_jni.cpp hexagon_npu.cpp)
 
 target_include_directories(voicepad_engine PRIVATE
         ${LLAMA_CPP_DIR}

@@ -4,7 +4,7 @@ On-device models for Android, as one AAR with no dependencies besides Kotlin's s
 
 | | |
 |---|---|
-| `LlamaModel` | GGUF text models on the CPU (llama.cpp): streaming, or held to a grammar |
+| `LlamaModel` | GGUF text models on the CPU or the Hexagon NPU (llama.cpp): streaming, or held to a grammar |
 | `Npu` | whether this phone's Hexagon NPU may be used |
 | `Qwen3Asr` | Qwen3-ASR 0.6B speech recognition on the NPU |
 
@@ -24,7 +24,23 @@ tested on (`Npu.CHIPS`).
    start. VoicePad's `CrashGuard` is an example.
 5. Run one NPU job at a time. All calls block, so use a background thread.
 
+A text model goes on the NPU with the same kernel directory the ASR uses, and stays on the CPU when it
+is left out:
+
+```kotlin
+val model = LlamaModel.load(file, context.applicationInfo.nativeLibraryDir, threads = 4, npuKernelDir = null)
+val onNpu = LlamaModel.load(file, dir, threads = 4, npuKernelDir = Npu.unpackKernel(context).absolutePath)
+    ?: LlamaModel.load(file, dir, threads = 4) // the caller decides, after its own mark on disk
+```
+
+Measured on the Find N6 (LFM2.5-1.2B Q4_K_M, 4 threads): 54.7 against 32.1 tokens/s, a 129-token prompt
+in 56 ms against 1548 ms, and 54-55 tokens/s where the CPU drops to 6-32 under load. Loading for the NPU
+never falls back to the CPU by itself: it returns null instead.
+
 An app must include the notices in `assets/licenses/voicepad-engine.txt`; the AAR adds that file to the APK.
+The AAR's manifest also declares `libcdsprpc.so` as an optional native library
+(`<uses-native-library>`); manifest merging carries it into the app, which is what lets the
+NPU probe load the Snapdragon driver on Android 12+. Never strip that declaration.
 
 ## Build it
 
