@@ -31,8 +31,30 @@ void * lib(const std::string & native_lib_dir) {
     return handle;
 }
 
+void * preload_cdsp_driver() {
+    static void * handle = nullptr;
+    if (handle) return handle;
+    const char * candidates[] = {
+        "libcdsprpc.so",
+        "/vendor/lib64/libcdsprpc.so",
+        "/system/lib64/libcdsprpc.so",
+        "/odm/lib64/libcdsprpc.so",
+        "/vendor/lib64/cdsp/libcdsprpc.so",
+    };
+    for (const char * path : candidates) {
+        handle = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+        if (handle) {
+            __android_log_print(ANDROID_LOG_INFO, kTag, "dspArch: loaded cDSP driver from %s", path);
+            return handle;
+        }
+        __android_log_print(ANDROID_LOG_INFO, kTag, "dspArch: cDSP driver not found at %s (%s)", path, dlerror());
+    }
+    return nullptr;
+}
+
 ggml_backend_dev_t register_npu(const std::string & native_lib_dir, const std::string & skel_dir) {
     if (ggml_backend_dev_t dev = ggml_backend_dev_by_name("HTP0")) return dev;
+    preload_cdsp_driver();
     void * handle = lib(native_lib_dir);
     if (!handle) return nullptr;
     if (skel_dir.empty() || skel_dir[0] != '/') {

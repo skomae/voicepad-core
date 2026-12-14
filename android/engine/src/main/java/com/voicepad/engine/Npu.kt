@@ -3,6 +3,7 @@ package com.voicepad.engine
 import android.content.Context
 import android.os.Build
 import android.system.Os
+import android.util.Log
 import java.io.File
 
 /**
@@ -37,8 +38,18 @@ object Npu {
     fun arch(context: Context): Int {
         val dir = context.applicationInfo.nativeLibraryDir
         LlamaModel.loadNative(dir)
-        return NpuAsrJni.dspArch(dir)
+        // The driver expects the NPU's code unpacked before anything asks it about the
+        // hardware, and a fresh install hasn't unpacked it yet. Idempotent: rewrites the
+        // same bytes, and only runs on a chip the gate already allowed.
+        runCatching { unpackKernel(context) }.onFailure {
+            Log.w(TAG, "probe: couldn't unpack the NPU kernel", it)
+        }
+        val arch = NpuAsrJni.dspArch(dir)
+        Log.i(TAG, "probe: dspArch=$arch")
+        return arch
     }
+
+    private const val TAG = "VoicePadEngine"
 
     private const val KERNEL = "libggml-htp-v$ARCH.so"
 

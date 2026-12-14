@@ -31,4 +31,18 @@ class EngineTest {
         assertFalse(Npu.allows("SM8250", 68))
         assertFalse(Npu.allows(null, 81))
     }
+
+    /**
+     * Without <uses-native-library android:name="libcdsprpc.so"> merged from this AAR's
+     * manifest, Android's linker namespace hides the NPU driver and the probe returns -1.
+     * Guard against the declaration being dropped again.
+     */
+    @Test
+    fun manifestDeclaresTheNpuDriver() {
+        val manifest = java.io.File("src/main/AndroidManifest.xml")
+        assertTrue("missing ${manifest.path}", manifest.exists())
+        val text = manifest.readText()
+        assertTrue("manifest doesn't declare libcdsprpc.so", text.contains("libcdsprpc.so"))
+        assertTrue("declaration must be optional for other phones", text.contains("android:required=\"false\""))
+    }
 }

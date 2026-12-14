@@ -38,6 +38,9 @@ in 56 ms against 1548 ms, and 54-55 tokens/s where the CPU drops to 6-32 under l
 never falls back to the CPU by itself: it returns null instead.
 
 An app must include the notices in `assets/licenses/voicepad-engine.txt`; the AAR adds that file to the APK.
+The AAR's manifest also declares `libcdsprpc.so` as an optional native library
+(`<uses-native-library>`); manifest merging carries it into the app, which is what lets the
+NPU probe load the Snapdragon driver on Android 12+. Never strip that declaration.
 
 ## Build it
 

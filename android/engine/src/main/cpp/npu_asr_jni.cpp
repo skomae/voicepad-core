@@ -59,11 +59,36 @@ extern "C" {
 JNIEXPORT jint JNICALL
 Java_com_voicepad_engine_NpuAsrJni_dspArch(JNIEnv * env, jclass, jstring native_lib_dir) {
     void * lib = voicepad::hexagon::lib(to_std(env, native_lib_dir));
-    if (!lib) return -1;
+    if (!lib) {
+        __android_log_print(ANDROID_LOG_ERROR, kTag, "dspArch: no Hexagon backend library");
+        return -1;
+    }
+    if (!voicepad::hexagon::preload_cdsp_driver()) {
+        __android_log_print(
+            ANDROID_LOG_WARN, kTag,
+            "dspArch: libcdsprpc.so could not be loaded; does the app manifest declare "
+            "<uses-native-library android:name=\"libcdsprpc.so\">?");
+    }
     auto init = reinterpret_cast<int (*)()>(dlsym(lib, "htpdrv_init"));
     auto arch_of = reinterpret_cast<int (*)(int, int *)>(dlsym(lib, "htpdrv_get_arch"));
+    if (!init || !arch_of) {
+        __android_log_print(ANDROID_LOG_ERROR, kTag, "dspArch: driver symbols missing (init=%p, arch=%p)",
+                            reinterpret_cast<void *>(init), reinterpret_cast<void *>(arch_of));
+        return -1;
+    }
+    int init_rc = init();
+    if (init_rc != 0) {
+        __android_log_print(ANDROID_LOG_ERROR, kTag, "dspArch: htpdrv_init failed (rc=%d)", init_rc);
+        return -1;
+    }
     int arch = 0;
-    if (!init || !arch_of || init() != 0 || arch_of(kCdspDomainId, &arch) != 0 || arch <= 0) return -1;
+    int arch_rc = arch_of(kCdspDomainId, &arch);
+    if (arch_rc != 0 || arch <= 0) {
+        __android_log_print(ANDROID_LOG_ERROR, kTag, "dspArch: htpdrv_get_arch failed (rc=%d, arch=%d)",
+                            arch_rc, arch);
+        return -1;
+    }
+    __android_log_print(ANDROID_LOG_INFO, kTag, "dspArch: init ok, arch=v%d", arch);
     return arch;
 }
 
