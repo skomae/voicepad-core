@@ -3,11 +3,13 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <memory>
 #include <mutex>
 #include <string>
 #include <vector>
 
 #include "ggml-backend.h"
+#include "hexagon_npu.h"
 #include "llama.h"
 
 namespace {
@@ -22,6 +24,19 @@ struct LlmHandle {
     llama_context * ctx = nullptr;
     llama_sampler * sampler = nullptr;
     int32_t threads = 4;
+    // llama.cpp stores this list, it does not copy it, and reads it for as long as the
+    // model lives — so it lives here, next to the model, and never in a caller's frame
+    // (a {nullptr} array in an inner scope made llama_model_load_from_file SIGBUS).
+    // {nullptr} is the CPU path: said explicitly, because once Qwen3-ASR has registered
+    // the NPU llama.cpp would otherwise pick it as a GPU and open a session for this
+    // model too. On the NPU it is {npu, nullptr} with n_gpu_layers = -1, i.e. all layers.
+    ggml_backend_dev_t devices[2] = {nullptr, nullptr};
+
+    ~LlmHandle() {
+        if (sampler) llama_sampler_free(sampler);
+        if (ctx) llama_free(ctx);
+        if (model) llama_model_free(model);
+    }
 };
 
 std::once_flag g_backend_once;
@@ -43,6 +58,13 @@ void log_to_android(ggml_log_level level, const char * text, void *) {
         g_last_error = text;
         while (!g_last_error.empty() && (g_last_error.back() == '\n' || g_last_error.back() == ' ')) g_last_error.pop_back();
     }
+}
+
+// For failures the caller can see (lastError): llama.cpp's own messages land in the same
+// place, but "there is no NPU" never gets to llama.cpp.
+void set_last_error(const std::string & text) {
+    std::lock_guard<std::mutex> lock(g_log_mutex);
+    g_last_error = text;
 }
 
 std::string to_std(JNIEnv * env, jstring s) {
@@ -270,22 +292,40 @@ Java_com_voicepad_engine_LlamaJni_lastError(JNIEnv * env, jclass) {
     return env->NewStringUTF(g_last_error.c_str());
 }
 
+// [on_npu] loads every layer onto the phone's NPU instead of the CPU, using the kernels
+// in [skel_dir] (from Npu.unpackKernel). That is two stock llama.cpp knobs: `devices` =
+// {npu, nullptr} and `n_gpu_layers` = -1, as the NPU counts as a GPU device. Returns 0
+// when the model won't load, including when there is no NPU to load it on: it never falls
+// back to the CPU by itself, so a caller that asked for the NPU is told it didn't get it.
 JNIEXPORT jlong JNICALL
-Java_com_voicepad_engine_LlamaJni_create(JNIEnv * env, jclass, jstring path, jint threads) {
+Java_com_voicepad_engine_LlamaJni_create(
+    JNIEnv * env, jclass, jstring path, jint threads, jstring native_lib_dir, jstring skel_dir,
+    jboolean on_npu) {
     if (!g_has_cpu) return 0;
 
     const std::string p = to_std(env, path);
     if (p.empty()) return 0;
 
-    llama_model_params mp = llama_model_default_params();
-    mp.n_gpu_layers = 0;  // CPU-only for now.
-    // Said explicitly: once Qwen3-ASR has registered the NPU, llama.cpp would
-    // otherwise pick it as a GPU and open a session for this model too.
-    ggml_backend_dev_t no_devices[1] = {nullptr};
-    mp.devices = no_devices;
+    // Allocated before the model: the model points into h->devices for its whole life.
+    auto h = std::make_unique<LlmHandle>();
+    h->threads = threads;
 
-    llama_model * model = llama_model_load_from_file(p.c_str(), mp);
-    if (!model) return 0;
+    llama_model_params mp = llama_model_default_params();
+    mp.devices = h->devices;
+    if (on_npu == JNI_TRUE) {
+        ggml_backend_dev_t npu = voicepad::hexagon::register_npu(to_std(env, native_lib_dir), to_std(env, skel_dir));
+        if (!npu) {
+            set_last_error("This phone's NPU isn't available.");
+            return 0;
+        }
+        h->devices[0] = npu;
+        mp.n_gpu_layers = -1;  // all layers on the device
+    } else {
+        mp.n_gpu_layers = 0;  // CPU-only for now.
+    }
+
+    h->model = llama_model_load_from_file(p.c_str(), mp);
+    if (!h->model) return 0;
 
     llama_context_params cp = llama_context_default_params();
     cp.n_ctx = kContextTokens;
@@ -294,18 +334,11 @@ Java_com_voicepad_engine_LlamaJni_create(JNIEnv * env, jclass, jstring path, jin
     cp.n_threads = threads;
     cp.n_threads_batch = threads;
 
-    llama_context * ctx = llama_init_from_model(model, cp);
-    if (!ctx) {
-        llama_model_free(model);
-        return 0;
-    }
+    h->ctx = llama_init_from_model(h->model, cp);
+    if (!h->ctx) return 0;
 
-    auto * h = new LlmHandle();
-    h->model = model;
-    h->ctx = ctx;
-    h->threads = threads;
     h->sampler = llama_sampler_init_greedy();
-    return reinterpret_cast<jlong>(h);
+    return reinterpret_cast<jlong>(h.release());
 }
 
 // Hands every token to [callback].onBytes(byte[]) while the model writes, and stops when [callback].isCancelled() turns true. Returns
@@ -362,12 +395,7 @@ Java_com_voicepad_engine_LlamaJni_completeWithGrammar(
 
 JNIEXPORT void JNICALL
 Java_com_voicepad_engine_LlamaJni_release(JNIEnv *, jclass, jlong handle) {
-    auto * h = reinterpret_cast<LlmHandle *>(handle);
-    if (!h) return;
-    if (h->sampler) llama_sampler_free(h->sampler);
-    if (h->ctx) llama_free(h->ctx);
-    if (h->model) llama_model_free(h->model);
-    delete h;
+    delete reinterpret_cast<LlmHandle *>(handle);
 }
 
 }  // extern "C"

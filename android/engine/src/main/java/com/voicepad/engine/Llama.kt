@@ -3,13 +3,18 @@ package com.voicepad.engine
 import java.io.File
 
 /**
- * A GGUF text model on the CPU, through llama.cpp. Every request starts from an empty
- * context, so nothing leaks from one into the next. Calls block: use a background thread.
+ * A GGUF text model, through llama.cpp: on the CPU, or with [load]'s `npuKernelDir` on the
+ * phone's Hexagon NPU. Every request starts from an empty context, so nothing leaks from
+ * one into the next. Calls block: use a background thread.
  *
  * The app needs `packaging { jniLibs.useLegacyPackaging = true }`: llama.cpp picks its
  * CPU code at runtime from the extracted library folder.
  */
-class LlamaModel private constructor(private val handle: Long) {
+class LlamaModel private constructor(
+    private val handle: Long,
+    /** Whether every layer runs on the NPU rather than the CPU. */
+    val onNpu: Boolean,
+) {
     /**
      * Writes the reply to [stream] as it is produced. False if it failed or was stopped;
      * what was written by then is not an answer. Leave the examples empty for none.
@@ -47,10 +52,24 @@ class LlamaModel private constructor(private val handle: Long) {
     fun release() = LlamaJni.release(handle)
 
     companion object {
-        /** Null when llama.cpp rejects [file]; [lastError] says why. */
-        fun load(file: File, nativeLibDir: String, threads: Int): LlamaModel? {
+        /**
+         * Null when llama.cpp rejects [file]; [lastError] says why.
+         *
+         * [npuKernelDir], from [Npu.unpackKernel], runs every layer on the phone's NPU: measured
+         * at 1.7x the tokens per second and 28x the prompt speed of the CPU on the Find N6, and
+         * far steadier while the phone is busy. It is `arm64-v8a` only, so ask [Npu.allows] first,
+         * mark the load and each call on disk (it can close the app), and run one NPU job at a
+         * time. Null keeps everything on the CPU, which is the default.
+         *
+         * A model asked for the NPU never quietly ends up on the CPU: the load returns null
+         * instead, so a fallback is the caller's decision.
+         */
+        fun load(file: File, nativeLibDir: String, threads: Int, npuKernelDir: String? = null): LlamaModel? {
             loadNative(nativeLibDir)
-            return LlamaJni.create(file.absolutePath, threads).takeIf { it != 0L }?.let(::LlamaModel)
+            val onNpu = npuKernelDir != null
+            return LlamaJni
+                .create(file.absolutePath, threads, nativeLibDir, npuKernelDir.orEmpty(), onNpu)
+                .takeIf { it != 0L }?.let { LlamaModel(it, onNpu) }
         }
 
         private val nativeLoadError: Throwable? by lazy {
@@ -82,7 +101,7 @@ interface TokenStream {
 internal object LlamaJni {
     @JvmStatic external fun init(nativeLibDir: String): Boolean
     @JvmStatic external fun lastError(): String
-    @JvmStatic external fun create(path: String, threads: Int): Long
+    @JvmStatic external fun create(path: String, threads: Int, nativeLibDir: String, npuKernelDir: String, onNpu: Boolean): Long
     @JvmStatic external fun completeStreaming(
         handle: Long, system: String, exampleIn: String, exampleOut: String, user: String,
         maxTokens: Int, stream: TokenStream, noThinking: Boolean,
